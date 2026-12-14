@@ -1,0 +1,305 @@
+# ATLAS V21.1
+## Candlestick Feature Dictionary
+### Draft 1 — Mathematical Definitions
+
+## 1. Scope
+
+The objective is to extract measurable characteristics from completed OHLC candles and investigate their relationship with subsequent price behaviour.
+
+Primary timeframe: M5.
+
+Additional timeframes: M15, M30 and H1.
+
+M1 will be investigated separately as an execution and microstructure information source.
+
+All calculations must be reproducible and use information available at the relevant decision timestamp.
+
+## 2. Basic Candle Anatomy
+
+For candle t:
+
+- O = Open
+- H = High
+- L = Low
+- C = Close
+
+### 2.1 Total Range
+
+Range = H - L
+
+Measures the total price movement within the candle.
+
+### 2.2 Real Body
+
+Body = |C - O|
+
+Measures the absolute difference between opening and closing prices.
+
+### 2.3 Upper Wick
+
+Upper Wick = H - max(O, C)
+
+Measures the distance between the higher of the open and close and the candle high.
+
+### 2.4 Lower Wick
+
+Lower Wick = min(O, C) - L
+
+Measures the distance between the candle low and the lower of the open and close.
+
+### 2.5 Direction
+
+- Bullish: C > O
+- Bearish: C < O
+- Neutral: C = O
+
+### 2.6 Candle Anatomy Integrity
+
+For every valid candle:
+
+Range = Body + Upper Wick + Lower Wick
+
+All components must be non-negative.
+
+Zero-range candles must be handled separately to avoid division by zero.
+
+## 3. Normalized Candle Features
+
+These features describe candle proportions independently of absolute price scale.
+
+When Range > 0:
+
+### 3.1 Body Ratio
+
+Body Ratio = Body / Range
+
+### 3.2 Upper Wick Ratio
+
+Upper Wick Ratio = Upper Wick / Range
+
+### 3.3 Lower Wick Ratio
+
+Lower Wick Ratio = Lower Wick / Range
+
+### 3.4 Closing Position
+
+Closing Position = (C - L) / Range
+
+Interpretation:
+
+- Near 1: close near candle high.
+- Near 0: close near candle low.
+- Near 0.5: close near candle midpoint.
+
+### 3.5 Opening Position
+
+Opening Position = (O - L) / Range
+
+These measurements will remain continuous features in the primary dataset.
+
+## 4. Candle Strength Classification
+
+Initial candidate definitions, preserving existing ATLAS conventions:
+
+- Strong body: Body Ratio >= 0.70
+- Small body: Body Ratio <= 0.30
+- Intermediate body: 0.30 < Body Ratio < 0.70
+
+These classifications will be tested separately from the continuous body ratio.
+
+A strong-body candle is not automatically considered a strong directional signal.
+
+Its closing position, direction, preceding movement and market context must also be considered.
+
+## 5. Wick and Rejection Characteristics
+
+Initial candidate definitions:
+
+### 5.1 Long Upper Wick
+
+Upper Wick Ratio >= 0.50
+
+### 5.2 Long Lower Wick
+
+Lower Wick Ratio >= 0.50
+
+### 5.3 Upper-Wick Dominance
+
+Upper Wick > Lower Wick
+
+### 5.4 Lower-Wick Dominance
+
+Lower Wick > Upper Wick
+
+### 5.5 Wick-to-Body Ratios
+
+Upper Wick / Body
+
+Lower Wick / Body
+
+These ratios require special handling when Body = 0.
+
+Long wicks will initially be treated as geometric characteristics, not proof of rejection.
+
+Rejection must be investigated using subsequent price behaviour and market context.
+
+## 6. Candle Size and Volatility
+
+ATR will provide a volatility reference.
+
+For candle t, use ATR calculated through candle t-1 as the primary normalization denominator.
+
+This prevents the candle being measured from directly influencing its own volatility reference.
+
+### 6.1 Normalized Range
+
+Range ATR = (H - L) / ATR(t-1)
+
+### 6.2 Normalized Body
+
+Body ATR = |C - O| / ATR(t-1)
+
+### 6.3 Normalized Upper Wick
+
+Upper Wick ATR = Upper Wick / ATR(t-1)
+
+### 6.4 Normalized Lower Wick
+
+Lower Wick ATR = Lower Wick / ATR(t-1)
+
+If ATR(t-1) is missing or zero, the normalized features will be unavailable.
+
+## 7. Traditional Candle Pattern Definitions
+
+These are candidate operational definitions, not assumed trading signals.
+
+### 7.1 Doji-like Candle
+
+Body Ratio <= 0.10
+
+This identifies candles with a relatively small real body.
+
+### 7.2 Hammer-like Candle
+
+Candidate conditions:
+
+- Lower Wick >= 2 × Body
+- Upper Wick <= Body
+- Body Ratio <= 0.40
+
+### 7.3 Shooting-Star-like Candle
+
+Candidate conditions:
+
+- Upper Wick >= 2 × Body
+- Lower Wick <= Body
+- Body Ratio <= 0.40
+
+Hammer-like and shooting-star-like candles will not be interpreted without their surrounding market context.
+
+### 7.4 Bullish Engulfing
+
+For consecutive candles t-1 and t:
+
+- Previous candle bearish.
+- Current candle bullish.
+- Current real body contains the previous real body.
+
+Mathematically:
+
+O(t) <= C(t-1)
+
+C(t) >= O(t-1)
+
+### 7.5 Bearish Engulfing
+
+- Previous candle bullish.
+- Current candle bearish.
+- Current real body contains the previous real body.
+
+Mathematically:
+
+O(t) >= C(t-1)
+
+C(t) <= O(t-1)
+
+### 7.6 Inside Bar
+
+H(t) < H(t-1)
+
+L(t) > L(t-1)
+
+### 7.7 Outside Bar
+
+H(t) > H(t-1)
+
+L(t) < L(t-1)
+
+Equality cases will be recorded separately rather than silently treated as strict inside or outside bars.
+
+## 8. Consecutive Candle Sequences
+
+We will investigate:
+
+- Two consecutive bullish candles.
+- Two consecutive bearish candles.
+- Three consecutive bullish candles.
+- Three consecutive bearish candles.
+- Alternating bullish and bearish candles.
+- Consecutive strong-body candles.
+- Consecutive small-body candles.
+
+Additional sequence measurements:
+
+- Cumulative directional return.
+- Cumulative candle range.
+- Number of bullish candles.
+- Number of bearish candles.
+- Average body ratio.
+- Average closing position.
+- Directional consistency.
+
+The initial sequence windows will be 2, 3 and 5 candles.
+
+## 9. Candle Context
+
+Every candle feature should be evaluated under different conditions.
+
+Examples:
+
+- Long lower wick at support.
+- Long lower wick away from support.
+- Strong bullish candle inside resistance.
+- Strong bullish candle after a breakout.
+- Bearish engulfing after an upward movement.
+- Inside bar during low volatility.
+- Outside bar during high volatility.
+
+This allows us to investigate whether candle behaviour is conditional on market structure.
+
+## 10. Data Quality Requirements
+
+Before feature generation:
+
+1. Verify OHLC values.
+2. Verify H >= max(O, C).
+3. Verify L <= min(O, C).
+4. Verify H >= L.
+5. Identify zero-range candles.
+6. Check missing values.
+7. Check duplicate timestamps.
+8. Verify chronological ordering.
+9. Verify timeframe alignment.
+10. Preserve the original OHLC data.
+
+Invalid candles must be flagged and investigated rather than silently corrected.
+
+## 11. Primary Research Principle
+
+Continuous measurements are the primary research variables.
+
+Traditional candle patterns are secondary derived classifications.
+
+No candle pattern will be assumed to predict a reversal, continuation or breakout.
+
+Its predictive information must be established through future-outcome analysis, appropriate controls and out-of-sample testing.
