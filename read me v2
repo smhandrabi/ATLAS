@@ -1,0 +1,366 @@
+# ATLAS V21.0
+## Market Behaviour and Predictive Information
+### Research Specification
+
+## 1. Research Objective
+
+Investigate whether market structure, candlestick behaviour and market context contain statistically meaningful information about subsequent XAUUSD price movements.
+
+The research will determine:
+
+1. Whether candlestick characteristics predict subsequent price behaviour.
+2. Whether interactions with support/resistance regions contain predictive information.
+3. Whether candle behaviour changes depending on the market structure in which it occurs.
+4. Whether volatility, tick volume, trading sessions and higher-timeframe conditions improve predictive information.
+5. Whether combining these information sources provides an advantage over simpler price-based baselines.
+
+The ultimate objective is to identify reliable market information that can later support an intelligent trading model.
+
+No trading strategy or machine-learning architecture will be assumed in advance.
+
+---
+
+## 2. Research Hypotheses
+
+### H1 — Candlestick Information
+
+Individual candlestick characteristics contain information about subsequent price movements.
+
+Variables to investigate:
+
+- Body size relative to total candle range.
+- Upper and lower wick proportions.
+- Closing position within the candle.
+- Bullish, bearish and neutral candle direction.
+- Candle range relative to ATR.
+- Strong-body and small-body candles.
+- Rejection candles.
+- Engulfing patterns.
+- Inside and outside bars.
+- Consecutive bullish and bearish candles.
+
+The objective is to determine which characteristics, if any, have predictive value.
+
+### H2 — Region Interaction Information
+
+Price interactions with support/resistance regions are associated with different subsequent market outcomes.
+
+Interactions to investigate:
+
+- Approaching a region.
+- Entering a region.
+- Rejection from a region.
+- Closing beyond a region.
+- Breakout confirmation.
+- Failed breakouts.
+- Retests following breakouts.
+
+We will distinguish approaches from above and below.
+
+### H3 — Context-Dependent Candle Behaviour
+
+The predictive information contained in a candle may depend on its market context.
+
+Examples:
+
+- A long lower wick at support versus the same wick away from support.
+- A strong bullish candle inside a resistance region versus away from resistance.
+- A bearish engulfing pattern following an extended upward movement.
+- A breakout candle accompanied by elevated tick volume.
+- A rejection candle during high versus low volatility.
+
+### H4 — Multi-Timeframe Information
+
+Higher-timeframe market conditions may improve the interpretation of lower-timeframe price behaviour.
+
+The intended hierarchy:
+
+| Timeframe | Primary purpose |
+|---|---|
+| H1 | Broad market environment |
+| M30 | Intermediate market structure |
+| M15 | Developing opportunities |
+| M5 | Primary decision-making |
+| M1 | Execution and microstructure research |
+
+Only information available at the actual decision time may be used.
+
+### H5 — Combined Predictive Information
+
+Combining market structure, candlestick behaviour and market context may provide more information than using any individual source independently.
+
+This hypothesis must be tested against simpler baselines.
+
+---
+
+## 3. Research Variables
+
+### A. Candlestick Variables
+
+For each completed candle:
+
+- Open, high, low and close.
+- Candle direction.
+- Absolute body size.
+- Total range.
+- Upper wick.
+- Lower wick.
+- Body-to-range ratio.
+- Upper-wick-to-range ratio.
+- Lower-wick-to-range ratio.
+- Closing position.
+- Range relative to ATR.
+- Tick volume.
+
+Derived characteristics:
+
+- Strong-body candle.
+- Small-body candle.
+- Long-upper-wick candle.
+- Long-lower-wick candle.
+- Doji-like candle.
+- Bullish and bearish engulfing.
+- Hammer and shooting-star-like formations.
+- Inside bar.
+- Outside bar.
+- Consecutive directional candles.
+
+Pattern definitions must be deterministic and documented before testing.
+
+### B. Market Structure Variables
+
+- Region lower boundary.
+- Region upper boundary.
+- Region midpoint.
+- Region width.
+- Region width relative to ATR.
+- Distance from price to region.
+- Distance relative to ATR.
+- Region composition.
+- Constituent zone count.
+- Region persistence.
+- Region geometry changes.
+- Previous interactions.
+- Breakout and retest history.
+- Market structure direction.
+
+We will retain the three existing proximity thresholds:
+
+- 0.15 ATR.
+- 0.25 ATR.
+- 0.35 ATR.
+
+They will be treated as alternative specifications, not three independent discoveries.
+
+### C. Market Context Variables
+
+- ATR and volatility regime.
+- Recent realized volatility.
+- Tick volume.
+- Relative tick volume.
+- Trading session.
+- Time of day.
+- Recent directional movement.
+- Higher-timeframe trend and structure.
+- Higher-timeframe candle characteristics.
+
+---
+
+## 4. Defining Region Interactions
+
+We need precise event definitions.
+
+**Approach:** Price moves towards a region without yet entering it.
+
+**Touch:** The completed candle's high-low interval intersects the region.
+
+**Rejection:** Price enters a region but closes back on the side from which it approached.
+
+**Breakout:** Price closes beyond the opposite boundary, with a predefined ATR-normalized buffer.
+
+**Failed breakout:** Price initially closes beyond a boundary but subsequently returns inside the region within a predefined observation window.
+
+**Retest:** Following a confirmed breakout, price revisits the broken region boundary.
+
+These definitions must be applied consistently.
+
+We will separately identify interactions from above and below.
+
+---
+
+## 5. Defining Future Market Outcomes
+
+We will investigate forward horizons of:
+
+- 3 M5 candles.
+- 6 M5 candles.
+- 12 M5 candles.
+- 24 M5 candles.
+
+The existing 3, 6 and 12 candle horizons preserve continuity with earlier ATLAS research. The 24-candle horizon adds a longer observation window.
+
+Primary outcome:
+
+**Future directional return, normalized by ATR at the decision time.**
+
+Secondary outcomes:
+
+- Maximum favourable excursion.
+- Maximum adverse excursion.
+- Probability of positive forward return.
+- Probability of negative forward return.
+- Magnitude of subsequent movement.
+- Reversal versus continuation behaviour.
+
+For event-specific analysis, we will distinguish:
+
+- Reversal after rejection.
+- Continuation after breakout.
+- Failed breakout recovery.
+- Movement following a retest.
+
+Outcome definitions will be frozen before testing.
+
+---
+
+## 6. Baselines and Controls
+
+We must determine whether a feature adds information beyond what ordinary price data already provides.
+
+We will compare:
+
+**Baseline A:** Recent price returns and candle direction.
+
+**Baseline B:** Baseline A plus volatility and market context.
+
+**Baseline C:** Baseline B plus candlestick characteristics.
+
+**Baseline D:** Baseline B plus region interaction information.
+
+**Baseline E:** Baseline B plus both candle and region information.
+
+This comparison is essential.
+
+For example, if a long lower wick appears predictive, we need to establish whether it provides information beyond recent price movement and volatility.
+
+Similarly, if region interactions appear predictive, we must determine whether the information is simply a consequence of price location or recent momentum.
+
+Controls will account for relevant differences in:
+
+- Volatility.
+- Time of day.
+- Recent directional movement.
+- Market regime.
+- Distance from the region.
+- Time block.
+
+---
+
+## 7. Statistical Methodology
+
+We will use:
+
+- Descriptive statistics.
+- Conditional probability comparisons.
+- Effect sizes.
+- Confidence intervals.
+- Block-bootstrap uncertainty estimates.
+- Multiple-testing correction.
+- Time-block robustness analysis.
+- Sensitivity analysis across region thresholds.
+
+Repeated observations must not be treated as independent experiments.
+
+The same candle can appear in multiple thresholds, horizons and interaction categories. We must account for these dependencies when estimating uncertainty.
+
+We will report both statistical significance and practical magnitude.
+
+A statistically significant result is not automatically a useful trading signal.
+
+---
+
+## 8. Data Integrity and Leakage Prevention
+
+This section is non-negotiable.
+
+1. Features must use information available at the decision timestamp.
+2. Only completed candles may contribute to a decision.
+3. Future candles must never influence historical features.
+4. Region geometry must be reconstructed from information genuinely available at that time.
+5. Higher-timeframe candles must be completed before their information is used.
+6. M1 information must not include candles closing after the M5 decision.
+7. Normalization parameters must be estimated without using future observations.
+8. Overlapping forward labels must be accounted for in statistical testing and validation.
+
+We must also audit the timing of region snapshots before using them as predictive features.
+
+---
+
+## 9. Validation Strategy
+
+The existing dataset covers January 2025 through December 2026.
+
+However, the existing validation period has already been examined extensively during V19 and V20 research.
+
+Therefore, we must not describe it as an untouched final holdout.
+
+Proposed approach:
+
+**Historical development:** Use existing historical data for feature exploration and hypothesis development, while documenting prior research exposure.
+
+**Historical robustness:** Use chronological, purged walk-forward evaluation to examine stability across different periods.
+
+**Prospective confirmation:** Freeze the research specification and feature definitions, then collect genuinely new market data for final out-of-sample confirmation.
+
+The prospective dataset must remain untouched during feature selection and model development.
+
+---
+
+## 10. Research Stages
+
+### V21.0 — Research Specification
+Finalize hypotheses, variable definitions, outcomes, controls and validation methodology.
+
+### V21.1 — Candlestick Behaviour
+Investigate whether individual candle characteristics and patterns contain predictive information.
+
+### V21.2 — Region Interactions
+Investigate the subsequent behaviour of price following approaches, touches, rejections, breakouts and retests.
+
+### V21.3 — Contextual Behaviour
+Investigate interactions between candlesticks, regions, volatility, volume and higher-timeframe structure.
+
+### V21.4 — Combined Predictive Evaluation
+Compare individual information sources and combined models against simple baselines.
+
+Only after these stages should we decide which features deserve to enter the eventual ML pipeline.
+
+---
+
+## 11. Research Decision Criteria
+
+A candidate feature will be retained only when:
+
+- Its definition is reproducible.
+- Its relationship with future outcomes is measurable.
+- Its effect is not explained entirely by obvious baseline variables.
+- Its results are reasonably stable across time blocks.
+- Its effect is not dependent on a single threshold or isolated market period.
+- Its practical magnitude justifies further investigation.
+- It survives appropriate out-of-sample evaluation.
+
+Features that fail these criteria will be documented and discarded.
+
+---
+
+## 12. Final Research Principle
+
+ATLAS will not be built around the assumption that traditional trading concepts work.
+
+It will investigate whether those concepts describe measurable, repeatable and exploitable characteristics of the market.
+
+The research must remain willing to reject its own hypotheses.
+
+The objective is not to find evidence supporting a predetermined trading strategy.
+
+The objective is to discover what information the market actually provides.
