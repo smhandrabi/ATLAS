@@ -1,0 +1,898 @@
+$ python - <<'PY'
+from pathlib import Path
+import json
+import pandas as pd
+
+ROOT = Path("data/processed/v21/v21_3")
+
+print("=" * 100)
+print("ATLAS V21.3.8 — INPUT INVENTORY")
+print("=" * 100)
+
+for path in sorted(ROOT.rglob("*")):
+    if not path.is_file():
+        continue
+
+    if path.suffix.lower() == ".csv":
+        try:
+            df = pd.read_csv(path, nrows=5)
+            print(f"\nCSV: {path}")
+            print("Columns:", len(df.columns))
+            print("Names:", list(df.columns))
+        except Exception as exc:
+            print(f"\nCSV ERROR: {path}")
+            print(exc)
+
+    elif path.name.endswith("_manifest.json"):
+        print(f"\nMANIFEST: {path}")
+        try:
+            with open(path, "r", encoding="utf-8") as file:
+                manifest = json.load(file)
+
+            print(json.dumps(manifest, indent=2)[:5000])
+        except Exception as exc:
+            print("MANIFEST ERROR:", exc)
+
+print("\n" + "=" * 100)
+print("INVENTORY COMPLETE")
+print("=" * 100)
+PY
+====================================================================================================
+ATLAS V21.3.8 — INPUT INVENTORY
+====================================================================================================
+
+CSV: data\processed\v21\v21_3\audits\v21_3_1_feature_availability.csv
+Columns: 6
+Names: ['feature', 'dtype', 'available_count', 'missing_count', 'missing_percentage', 'unique_values']
+
+CSV: data\processed\v21\v21_3\audits\v21_3_1_missingness.csv
+Columns: 3
+Names: ['feature', 'missing_count', 'missing_percentage']
+
+CSV: data\processed\v21\v21_3\audits\v21_3_1_temporal_alignment.csv
+Columns: 9
+Names: ['timeframe', 'total_m5_rows', 'matched_rows', 'usable_rows', 'stale_rows', 'missing_rows', 'future_timestamp_matches', 'maximum_age_minutes', 'minimum_age_minutes']
+
+CSV: data\processed\v21\v21_3\audits\v21_3_1_validation.csv
+Columns: 3
+Names: ['check', 'passed', 'details']
+
+CSV: data\processed\v21\v21_3\features\XAUUSD_M5_contextual_features.csv
+Columns: 206
+Names: ['time', 'open', 'high', 'low', 'close', 'tick_volume', 'spread', 'real_volume', 'segment_id', 'is_contiguous', 'is_first_observation', 'gap_before_candle', 'candle_range', 'candle_body', 'upper_wick', 'lower_wick', 'body_ratio', 'upper_wick_ratio', 'lower_wick_ratio', 'closing_position', 'opening_position', 'candle_direction', 'is_bullish', 'is_bearish', 'is_neutral', 'zero_range', 'anatomy_residual', 'anatomy_valid', 'body_strength', 'strong_body', 'small_body', 'long_upper_wick', 'long_lower_wick', 'wick_dominance', 'upper_wick_to_body', 'lower_wick_to_body', 'doji_like', 'hammer_like', 'shooting_star_like', 'true_range', 'atr14_wilder', 'atr14_previous', 'range_atr', 'body_atr', 'upper_wick_atr', 'lower_wick_atr', 'bullish_engulfing', 'bearish_engulfing', 'inside_bar', 'outside_bar', 'inside_or_equal_bar', 'outside_or_equal_bar', 'bullish_count_2', 'bearish_count_2', 'consecutive_bullish_2', 'consecutive_bearish_2', 'alternating_candles_2', 'return_2_bars', 'directional_return_atr_2', 'bullish_count_3', 'bearish_count_3', 'consecutive_bullish_3', 'consecutive_bearish_3', 'alternating_candles_3', 'return_3_bars', 'directional_return_atr_3', 'bullish_count_5', 'bearish_count_5', 'consecutive_bullish_5', 'consecutive_bearish_5', 'alternating_candles_5', 'return_5_bars', 'directional_return_atr_5', 'previous_body_ratio', 'body_ratio_mean_5', 'range_mean_5', 'tick_volume_median_previous', 'relative_tick_volume', 'tick_volume_change', 'zero_tick_volume', 'spread_q99_previous', 'spread_anomaly', 'timeframe', 'pre_m5_atr14_wilder', 'pre_m5_atr14_previous', 'pre_m5_range_atr', 'pre_m5_body_atr', 'pre_m5_upper_wick_atr', 'pre_m5_lower_wick_atr', 'pre_m5_body_ratio', 'pre_m5_upper_wick_ratio', 'pre_m5_lower_wick_ratio', 'pre_m5_closing_position', 'pre_m5_candle_direction', 'pre_m5_is_bullish', 'pre_m5_is_bearish', 'pre_m5_is_neutral', 'pre_m5_body_strength', 'pre_m5_strong_body', 'pre_m5_small_body', 'pre_m5_long_upper_wick', 'pre_m5_long_lower_wick', 'pre_m5_wick_dominance', 'pre_m5_doji_like', 'pre_m5_hammer_like', 'pre_m5_shooting_star_like', 'pre_m5_bullish_engulfing', 'pre_m5_bearish_engulfing', 'pre_m5_inside_bar', 'pre_m5_outside_bar', 'pre_m5_consecutive_bullish_2', 'pre_m5_consecutive_bearish_2', 'pre_m5_alternating_candles_2', 'pre_m5_return_2_bars', 'pre_m5_directional_return_atr_2', 'pre_m5_consecutive_bullish_3', 'pre_m5_consecutive_bearish_3', 'pre_m5_alternating_candles_3', 'pre_m5_return_3_bars', 'pre_m5_directional_return_atr_3', 'pre_m5_consecutive_bullish_5', 'pre_m5_consecutive_bearish_5', 'pre_m5_alternating_candles_5', 'pre_m5_return_5_bars', 'pre_m5_directional_return_atr_5', 'pre_m5_previous_body_ratio', 'pre_m5_body_ratio_mean_5', 'pre_m5_range_mean_5', 'pre_m5_relative_tick_volume', 'pre_m5_tick_volume_change', 'pre_m5_zero_tick_volume', 'pre_m5_spread', 'pre_m5_spread_anomaly', 'pre_m5_context_available', 'pre_interaction_atr', 'volatility_q25', 'volatility_q50', 'volatility_q75', 'volatility_regime', 'volatility_threshold_available', 'volatility_classification_atr', 'session', 'utc_hour', 'utc_minute', 'm15_completed_at', 'm15_time', 'm15_segment_id', 'm15_atr14_wilder', 'm15_volatility_q25', 'm15_volatility_q50', 'm15_volatility_q75', 'm15_volatility_regime', 'm15_volatility_threshold_available', 'm15_volatility_classification_atr', 'm15_range_atr', 'm15_body_atr', 'm15_body_ratio', 'm15_upper_wick_ratio', 'm15_lower_wick_ratio', 'm15_closing_position', 'm15_candle_direction', 'm15_is_bullish', 'm15_is_bearish', 'm15_is_neutral', 'm15_strong_body', 'm15_small_body', 'm15_return_2_bars', 'm15_return_3_bars', 'm15_return_5_bars', 'm15_directional_return_atr_2', 'm15_directional_return_atr_3', 'm15_directional_return_atr_5', 'm15_relative_tick_volume', 'm15_age_minutes', 'm15_context_available', 'h1_completed_at', 'h1_time', 'h1_segment_id', 'h1_atr14_wilder', 'h1_volatility_q25', 'h1_volatility_q50', 'h1_volatility_q75', 'h1_volatility_regime', 'h1_volatility_threshold_available', 'h1_volatility_classification_atr', 'h1_range_atr', 'h1_body_atr', 'h1_body_ratio', 'h1_upper_wick_ratio', 'h1_lower_wick_ratio', 'h1_closing_position', 'h1_candle_direction', 'h1_is_bullish', 'h1_is_bearish', 'h1_is_neutral', 'h1_strong_body', 'h1_small_body', 'h1_return_2_bars', 'h1_return_3_bars', 'h1_return_5_bars', 'h1_directional_return_atr_2', 'h1_directional_return_atr_3', 'h1_directional_return_atr_5', 'h1_relative_tick_volume', 'h1_age_minutes', 'h1_context_available']
+
+CSV: data\processed\v21\v21_3\higher_timeframe_context\audits\analysed_pairs\v21_3_7_pairs_025_higher_timeframe.csv
+Columns: 78
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'verified_treatment_time', 'verified_control_time', 'treatment_m15_direction', 'control_m15_direction', 'm15_direction_same_regime', 'm15_direction_treatment_available', 'm15_direction_control_available', 'treatment_h1_direction', 'control_h1_direction', 'h1_direction_same_regime', 'h1_direction_treatment_available', 'h1_direction_control_available', 'treatment_m15_volatility', 'control_m15_volatility', 'm15_volatility_same_regime', 'm15_volatility_treatment_available', 'm15_volatility_control_available', 'treatment_h1_volatility', 'control_h1_volatility', 'h1_volatility_same_regime', 'h1_volatility_treatment_available', 'h1_volatility_control_available', 'treatment_m15_anatomy', 'control_m15_anatomy', 'm15_anatomy_same_regime', 'm15_anatomy_treatment_available', 'm15_anatomy_control_available', 'treatment_h1_anatomy', 'control_h1_anatomy', 'h1_anatomy_same_regime', 'h1_anatomy_treatment_available', 'h1_anatomy_control_available', 'treatment_mtf_agreement', 'control_mtf_agreement', 'mtf_agreement_same_regime', 'mtf_agreement_treatment_available', 'mtf_agreement_control_available']
+
+CSV: data\processed\v21\v21_3\higher_timeframe_context\audits\analysed_pairs\v21_3_7_pairs_035_higher_timeframe.csv
+Columns: 78
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'verified_treatment_time', 'verified_control_time', 'treatment_m15_direction', 'control_m15_direction', 'm15_direction_same_regime', 'm15_direction_treatment_available', 'm15_direction_control_available', 'treatment_h1_direction', 'control_h1_direction', 'h1_direction_same_regime', 'h1_direction_treatment_available', 'h1_direction_control_available', 'treatment_m15_volatility', 'control_m15_volatility', 'm15_volatility_same_regime', 'm15_volatility_treatment_available', 'm15_volatility_control_available', 'treatment_h1_volatility', 'control_h1_volatility', 'h1_volatility_same_regime', 'h1_volatility_treatment_available', 'h1_volatility_control_available', 'treatment_m15_anatomy', 'control_m15_anatomy', 'm15_anatomy_same_regime', 'm15_anatomy_treatment_available', 'm15_anatomy_control_available', 'treatment_h1_anatomy', 'control_h1_anatomy', 'h1_anatomy_same_regime', 'h1_anatomy_treatment_available', 'h1_anatomy_control_available', 'treatment_mtf_agreement', 'control_mtf_agreement', 'mtf_agreement_same_regime', 'mtf_agreement_treatment_available', 'mtf_agreement_control_available']
+
+CSV: data\processed\v21\v21_3\higher_timeframe_context\audits\v21_3_7_input_diagnostics.csv
+Columns: 13
+Names: ['dimension', 'threshold', 'horizon_candles', 'focal_valid_pairs', 'treatment_context_available', 'control_context_available', 'both_contexts_available', 'same_regime_pairs', 'different_regime_pairs', 'treatment_regime_counts', 'control_regime_counts', 'same_regime_counts_by_treatment', 'timestamp_mapping_passed']
+
+MANIFEST: data\processed\v21\v21_3\higher_timeframe_context\manifests\v21_3_7_manifest.json
+{
+  "project": "ATLAS",
+  "analysis": "V21.3.7",
+  "title": "Higher-Timeframe Context Analysis",
+  "started_at_utc": "2026-12-15T05:53:32.930874+00:00",
+  "finished_at_utc": "2026-12-15T05:53:39.541712+00:00",
+  "status": "COMPLETE",
+  "event_type": "APPROACH_050",
+  "event_side": "FROM_BELOW",
+  "specification": "TOTAL_ASSOCIATION",
+  "thresholds": [
+    25,
+    35
+  ],
+  "horizons": [
+    3,
+    6
+  ],
+  "primary_threshold": 35,
+  "primary_horizon": 3,
+  "dimensions": {
+    "M15_DIRECTION": {
+      "column": "treatment_m15_direction",
+      "control_column": "control_m15_direction",
+      "order": [
+        "Bullish",
+        "Bearish",
+        "Neutral"
+      ],
+      "description": "Completed M15 candle direction."
+    },
+    "H1_DIRECTION": {
+      "column": "treatment_h1_direction",
+      "control_column": "control_h1_direction",
+      "order": [
+        "Bullish",
+        "Bearish",
+        "Neutral"
+      ],
+      "description": "Completed H1 candle direction."
+    },
+    "M15_VOLATILITY": {
+      "column": "treatment_m15_volatility",
+      "control_column": "control_m15_volatility",
+      "order": [
+        "Q1_Low",
+        "Q2_Lower_Middle",
+        "Q3_Upper_Middle",
+        "Q4_High"
+      ],
+      "description": "Causal M15 volatility regime."
+    },
+    "H1_VOLATILITY": {
+      "column": "treatment_h1_volatility",
+      "control_column": "control_h1_volatility",
+      "order": [
+        "Q1_Low",
+        "Q2_Lower_Middle",
+        "Q3_Upper_Middle",
+        "Q4_High"
+      ],
+      "description": "Causal H1 volatility regime."
+    },
+    "M15_ANATOMY": {
+      "column": "treatment_m15_anatomy",
+      "control_column": "control_m15_anatomy",
+      "order": [
+        "Upper_Wick_Dominant",
+        "Lower_Wick_Dominant",
+        "Strong_Body",
+        "Small_Body",
+        "Balanced"
+      ],
+      "description": "Completed M15 candle anatomy."
+    },
+    "H1_ANATOMY": {
+      "column": "treatment_h1_anatomy",
+      "control_column": "control_h1_anatomy",
+      "order": [
+        "Upper_Wick_Dominant",
+        "Lower_Wick_Dominant",
+        "Strong_Body",
+        "Small_Body",
+        "Balanced"
+      ],
+      "description": "Completed H1 candle anatomy."
+    },
+    "MTF_AGREEMENT": {
+      "column": "treatment_mtf_agreement",
+      "control_column": "control_mtf_agreement",
+      "order": [
+        "Aligned_Bullish",
+        "Aligned_Bearish",
+        "Mixed",
+        "Neutral"
+      ],
+      "description": "Agreement between pre-interaction M5 direction and completed M15/H1 directions."
+    }
+  },
+  "primary_sample": "SAME_REGIME",
+  "sensitivity_sample": "ALL_PAIRS_BY_TREATMENT_REGIME",
+  "primary_sample_definition": "Treatment and control observations must share the same available contextual regime.",
+  "sensitivity_sample_definition": "All pairs with available treatment context; grouped by treatment regime.",
+  "higher_timeframe_alignment": "Uses the existing V21.3.1 completed-candle M15/H1 context features.",
+  "higher_timeframe_completion_validation": "M15/H1 completion timestamps must not exceed the corresponding M5 observation timestamp.",
+  "maximum_context_age_minutes": {
+    "M15": 20,
+    "H1": 65
+  },
+  "m5_direction_definition": "Sign of pre_m5_directional_return_atr_5: positive Bullish, negative Bearish, exact zero Neutral.",
+  "mtf_agreement_definition": "Three-timeframe classification using pre-interaction M5 direction and completed M15/H1 candle directions.",
+  "anatomy_definition": "Upper/lower wick dominant when the corresponding wick ratio is at least 0.50; otherwise existing strong_body/small_body flags determine body category.",
+  "bootstrap_repetitions": 10000,
+  "random_seed": 2137001,
+  "bootstrap_unit": "time_block",
+  "minimum_regime_pairs": 10,
+  "minimum_bootstrap_blocks": 10,
+  "bootstrap_confidence_interval": "95% percentile cluster-bootstrap interval.",
+  "heterogeneity_test": "Direct difference between regime-specific mean matched treatment-control differences.",
+  "heterogeneity_p_value_method": "Exploratory null-centred block-bootstrap deviation test.",
+  "multiple_testing_correction": "Holm-Bonferroni within each dimension, threshold, horizon and sample family.",
+  "feature_file": "data\\processed\\v21\\v21_3\\features\\XAUUSD_M5_contextual_features.csv",
+  "matched_pair_directory": "data\\processed\\v21\\v21_2\\matched_controls_v21_2_6_1\\audits",
+  "outputs": {
+    "estimates": "data\\processed\\v21\\v21_3\\higher_timeframe_context\\results\\v21_3_7_higher_timeframe_estimates.csv",
+    "heterogeneity": "data\\processed\\v21\\v21_3\\higher_timeframe_context\\results\\v21_3_7_higher_timeframe_heterogeneity.csv",
+    "diagnostics": "data\\processed\\v21\\v21_3\\higher_timeframe_context\\audits\\v21_3_7_input_diagnostics.csv",
+    "analysed_pairs_directory": "data\\processed\\v21\\v21_3\\higher_timeframe_context\\audits\\analysed_pairs"
+  },
+  "row_counts": {
+    "estimates": 168,
+    "heterogeneity": 184,
+    "diagnostics": 28
+  },
+  "eligible_regime_estimate
+
+CSV: data\processed\v21\v21_3\higher_timeframe_context\results\v21_3_7_higher_timeframe_estimates.csv
+Columns: 15
+Names: ['dimension', 'threshold', 'horizon_candles', 'sample_type', 'regime', 'n_pairs', 'n_blocks', 'mean_difference_atr', 'median_difference_atr', 'negative_difference_fraction', 'positive_difference_fraction', 'ci_lower', 'ci_upper', 'bootstrap_valid', 'eligible_for_inference']
+
+CSV: data\processed\v21\v21_3\higher_timeframe_context\results\v21_3_7_higher_timeframe_heterogeneity.csv
+Columns: 19
+Names: ['dimension', 'threshold', 'horizon_candles', 'sample_type', 'regime_a', 'regime_b', 'n_pairs_a', 'n_pairs_b', 'n_blocks_a', 'n_blocks_b', 'mean_a_atr', 'mean_b_atr', 'contrast_a_minus_b_atr', 'ci_lower', 'ci_upper', 'p_value_unadjusted', 'bootstrap_valid', 'eligible_for_inference', 'p_value_holm']
+
+MANIFEST: data\processed\v21\v21_3\manifests\v21_3_1_manifest.json
+{
+  "project": "ATLAS",
+  "version": "V21.3.1",
+  "description": "Leakage-conscious M5 contextual feature construction",
+  "created_utc": "2026-12-15T04:34:29.748834+00:00",
+  "input_files": {
+    "M5": "data\\processed\\v21\\v21_1\\features\\XAUUSD_M5_candlestick_features.csv",
+    "M15": "data\\processed\\v21\\v21_1\\features\\XAUUSD_M15_candlestick_features.csv",
+    "H1": "data\\processed\\v21\\v21_1\\features\\XAUUSD_H1_candlestick_features.csv"
+  },
+  "output_file": "data\\processed\\v21\\v21_3\\features\\XAUUSD_M5_contextual_features.csv",
+  "rows": 135618,
+  "columns": 206,
+  "volatility_lookback": {
+    "M5": 5760,
+    "M15": 1920,
+    "H1": 480
+  },
+  "volatility_min_periods": {
+    "M5": 288,
+    "M15": 96,
+    "H1": 24
+  },
+  "volatility_quantiles": {
+    "Q25": 0.25,
+    "Q50": 0.5,
+    "Q75": 0.75
+  },
+  "maximum_htf_age_minutes": {
+    "M15": 20,
+    "H1": 65
+  },
+  "session_timezones": {
+    "Asia": "Asia/Tokyo",
+    "London": "Europe/London",
+    "NewYork": "America/New_York"
+  },
+  "real_volume_used": false,
+  "future_outcome_labels_created": false,
+  "m5_preinteraction_features_shifted": true,
+  "m5_volatility_classification": "Previous candle ATR with historical thresholds excluding the classified observation",
+  "higher_timeframe_alignment": "Latest candle completed at or before M5 opening time",
+  "higher_timeframe_completion_columns": [
+    "m15_completed_at",
+    "h1_completed_at"
+  ],
+  "missing_values_filled": false,
+  "validation_checks": 15,
+  "validation_passed": 15,
+  "validation_failed": 0,
+  "validation_status": "PASS"
+}
+
+CSV: data\processed\v21\v21_3\prior_candle_anatomy\audits\analysed_pairs\v21_3_4_pairs_025_anatomy.csv
+Columns: 56
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_prior_body_ratio', 'treatment_prior_upper_wick_ratio', 'treatment_prior_lower_wick_ratio', 'control_prior_body_ratio', 'control_prior_upper_wick_ratio', 'control_prior_lower_wick_ratio', 'treatment_anatomy_regime', 'control_anatomy_regime', 'same_anatomy_regime', 'anatomy_available', 'outcome_valid', 'verified_treatment_time', 'verified_control_time', 'unavailable_anatomy_pair_count', 'focal_pair_count_before_anatomy_filter']
+
+CSV: data\processed\v21\v21_3\prior_candle_anatomy\audits\analysed_pairs\v21_3_4_pairs_035_anatomy.csv
+Columns: 56
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_prior_body_ratio', 'treatment_prior_upper_wick_ratio', 'treatment_prior_lower_wick_ratio', 'control_prior_body_ratio', 'control_prior_upper_wick_ratio', 'control_prior_lower_wick_ratio', 'treatment_anatomy_regime', 'control_anatomy_regime', 'same_anatomy_regime', 'anatomy_available', 'outcome_valid', 'verified_treatment_time', 'verified_control_time', 'unavailable_anatomy_pair_count', 'focal_pair_count_before_anatomy_filter']
+
+CSV: data\processed\v21\v21_3\prior_candle_anatomy\audits\v21_3_4_input_diagnostics.csv
+Columns: 10
+Names: ['threshold', 'horizon_candles', 'focal_pairs_before_anatomy_filter', 'pairs_with_available_anatomy', 'same_anatomy_pairs', 'different_anatomy_pairs', 'unavailable_anatomy_pairs', 'treatment_anatomy_counts', 'control_anatomy_counts', 'feature_timestamp_mapping_passed']
+
+MANIFEST: data\processed\v21\v21_3\prior_candle_anatomy\manifests\v21_3_4_manifest.json
+{
+  "project": "ATLAS",
+  "analysis": "V21.3.4",
+  "title": "Prior Candle Anatomy Analysis",
+  "started_at_utc": "2026-12-15T05:22:18.599144+00:00",
+  "finished_at_utc": "2026-12-15T05:22:23.522329+00:00",
+  "status": "COMPLETE",
+  "event_type": "APPROACH_050",
+  "event_side": "FROM_BELOW",
+  "specification": "TOTAL_ASSOCIATION",
+  "thresholds": [
+    25,
+    35
+  ],
+  "horizons": [
+    3,
+    6
+  ],
+  "primary_threshold": 35,
+  "primary_horizon": 3,
+  "anatomy_feature_columns": [
+    "pre_m5_body_ratio",
+    "pre_m5_upper_wick_ratio",
+    "pre_m5_lower_wick_ratio",
+    "pre_m5_context_available"
+  ],
+  "anatomy_categories": {
+    "Upper_Wick_Dominant": "Upper wick ratio >= 0.50 and greater than lower wick ratio.",
+    "Lower_Wick_Dominant": "Lower wick ratio >= 0.50 and greater than upper wick ratio.",
+    "Small_Body": "Body ratio <= 0.30, provided neither wick-dominance category applies.",
+    "Strong_Body": "Body ratio >= 0.70, provided neither wick-dominance category applies.",
+    "Balanced": "All remaining valid anatomy observations."
+  },
+  "classification_priority": [
+    "Upper_Wick_Dominant",
+    "Lower_Wick_Dominant",
+    "Small_Body",
+    "Strong_Body",
+    "Balanced"
+  ],
+  "small_body_threshold": 0.3,
+  "strong_body_threshold": 0.7,
+  "long_wick_threshold": 0.5,
+  "primary_sample": "SAME_ANATOMY",
+  "sensitivity_sample": "ALL_PAIRS_BY_TREATMENT_ANATOMY",
+  "bootstrap_repetitions": 10000,
+  "random_seed": 2134001,
+  "bootstrap_unit": "time_block",
+  "minimum_regime_pairs": 10,
+  "minimum_bootstrap_blocks": 10,
+  "bootstrap_confidence_interval": "95% percentile cluster-bootstrap interval",
+  "heterogeneity_test": "Direct difference between anatomy-regime-specific mean matched treatment-control differences",
+  "heterogeneity_p_value_method": "Exploratory null-centred block-bootstrap deviation test",
+  "multiple_testing_correction": "Holm-Bonferroni within each threshold, horizon and sample family",
+  "feature_file": "data\\processed\\v21\\v21_3\\features\\XAUUSD_M5_contextual_features.csv",
+  "matched_pair_directory": "data\\processed\\v21\\v21_2\\matched_controls_v21_2_6_1\\audits",
+  "outputs": {
+    "estimates": "data\\processed\\v21\\v21_3\\prior_candle_anatomy\\results\\v21_3_4_prior_candle_anatomy_estimates.csv",
+    "heterogeneity": "data\\processed\\v21\\v21_3\\prior_candle_anatomy\\results\\v21_3_4_anatomy_heterogeneity.csv",
+    "diagnostics": "data\\processed\\v21\\v21_3\\prior_candle_anatomy\\audits\\v21_3_4_input_diagnostics.csv",
+    "analysed_pairs_directory": "data\\processed\\v21\\v21_3\\prior_candle_anatomy\\audits\\analysed_pairs"
+  },
+  "row_counts": {
+    "estimates": 40,
+    "heterogeneity": 80,
+    "diagnostics": 4
+  },
+  "eligible_regime_estimates": 33,
+  "ineligible_regime_estimates": 7,
+  "eligible_heterogeneity_tests": 56,
+  "ineligible_heterogeneity_tests": 24,
+  "validation_checks": {
+    "estimates_file_exists": true,
+    "heterogeneity_file_exists": true,
+    "diagnostics_file_exists": true,
+    "all_thresholds_present": true,
+    "all_horizons_present": true,
+    "all_sample_types_present": true,
+    "all_anatomy_categories_defined": true,
+    "no_unrecognized_anatomy_categories": true,
+    "no_nonfinite_observed_means": true,
+    "holm_values_in_valid_range": true,
+    "all_timestamp_mappings_passed": true,
+    "unavailable_anatomy_counts_recorded": true,
+    "unavailable_anatomy_counts_nonnegative": true,
+    "bootstrap_repetitions_correct": true,
+    "anatomy_thresholds_unchanged": true,
+    "primary_threshold_present": true,
+    "primary_horizon_present": true
+  },
+  "all_validation_checks_passed": true,
+  "limitations": [
+    "Exploratory analysis using previously reused validation data.",
+    "The focal event was selected after earlier exploratory screening.",
+    "Matched observations and forward outcomes may overlap.",
+    "Time-block bootstrap does not guarantee independence between adjacent blocks.",
+    "The number of independent time blocks is limited.",
+    "Anatomy categories are fixed descriptive classifications, not optimized trading thresholds.",
+    "Same-anatomy matching changes the analysed sample.",
+    "All-pairs sensitivity groups by treatment anatomy, not both anatomies.",
+    "Bootstrap p-values are exploratory and should not be treated as definitive small-sample inference.",
+    "Anatomical wick patterns do not prove buyer or seller intent.",
+    "Associations do not establish causality or trading profitability.",
+    "Transaction costs and execution constraints are not evaluated."
+  ]
+}
+
+CSV: data\processed\v21\v21_3\prior_candle_anatomy\results\v21_3_4_anatomy_heterogeneity.csv
+Columns: 18
+Names: ['threshold', 'horizon_candles', 'sample_type', 'regime_a', 'regime_b', 'n_pairs_a', 'n_pairs_b', 'n_blocks_a', 'n_blocks_b', 'mean_a_atr', 'mean_b_atr', 'contrast_a_minus_b_atr', 'ci_lower', 'ci_upper', 'p_value_unadjusted', 'bootstrap_valid', 'eligible_for_inference', 'p_value_holm']
+
+CSV: data\processed\v21\v21_3\prior_candle_anatomy\results\v21_3_4_prior_candle_anatomy_estimates.csv
+Columns: 14
+Names: ['threshold', 'horizon_candles', 'sample_type', 'anatomy_regime', 'n_pairs', 'n_blocks', 'mean_difference_atr', 'median_difference_atr', 'negative_difference_fraction', 'positive_difference_fraction', 'ci_lower', 'ci_upper', 'bootstrap_valid', 'eligible_for_inference']
+
+CSV: data\processed\v21\v21_3\prior_direction\audits\analysed_pairs\v21_3_3_pairs_025_direction_2.csv
+Columns: 54
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_prior_direction_return_atr', 'control_prior_direction_return_atr', 'treatment_direction_regime', 'control_direction_regime', 'direction_window', 'analysis_regime', 'verified_treatment_time', 'verified_control_time', 'same_direction_regime', 'direction_available', 'outcome_valid', 'unavailable_direction_pair_count', 'focal_pair_count_before_direction_filter']
+
+CSV: data\processed\v21\v21_3\prior_direction\audits\analysed_pairs\v21_3_3_pairs_025_direction_3.csv
+Columns: 54
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_prior_direction_return_atr', 'control_prior_direction_return_atr', 'treatment_direction_regime', 'control_direction_regime', 'direction_window', 'analysis_regime', 'verified_treatment_time', 'verified_control_time', 'same_direction_regime', 'direction_available', 'outcome_valid', 'unavailable_direction_pair_count', 'focal_pair_count_before_direction_filter']
+
+CSV: data\processed\v21\v21_3\prior_direction\audits\analysed_pairs\v21_3_3_pairs_025_direction_5.csv
+Columns: 54
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_prior_direction_return_atr', 'control_prior_direction_return_atr', 'treatment_direction_regime', 'control_direction_regime', 'direction_window', 'analysis_regime', 'verified_treatment_time', 'verified_control_time', 'same_direction_regime', 'direction_available', 'outcome_valid', 'unavailable_direction_pair_count', 'focal_pair_count_before_direction_filter']
+
+CSV: data\processed\v21\v21_3\prior_direction\audits\analysed_pairs\v21_3_3_pairs_035_direction_2.csv
+Columns: 54
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_prior_direction_return_atr', 'control_prior_direction_return_atr', 'treatment_direction_regime', 'control_direction_regime', 'direction_window', 'analysis_regime', 'verified_treatment_time', 'verified_control_time', 'same_direction_regime', 'direction_available', 'outcome_valid', 'unavailable_direction_pair_count', 'focal_pair_count_before_direction_filter']
+
+CSV: data\processed\v21\v21_3\prior_direction\audits\analysed_pairs\v21_3_3_pairs_035_direction_3.csv
+Columns: 54
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_prior_direction_return_atr', 'control_prior_direction_return_atr', 'treatment_direction_regime', 'control_direction_regime', 'direction_window', 'analysis_regime', 'verified_treatment_time', 'verified_control_time', 'same_direction_regime', 'direction_available', 'outcome_valid', 'unavailable_direction_pair_count', 'focal_pair_count_before_direction_filter']
+
+CSV: data\processed\v21\v21_3\prior_direction\audits\analysed_pairs\v21_3_3_pairs_035_direction_5.csv
+Columns: 54
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_prior_direction_return_atr', 'control_prior_direction_return_atr', 'treatment_direction_regime', 'control_direction_regime', 'direction_window', 'analysis_regime', 'verified_treatment_time', 'verified_control_time', 'same_direction_regime', 'direction_available', 'outcome_valid', 'unavailable_direction_pair_count', 'focal_pair_count_before_direction_filter']
+
+CSV: data\processed\v21\v21_3\prior_direction\audits\v21_3_3_input_diagnostics.csv
+Columns: 11
+Names: ['threshold', 'horizon_candles', 'direction_window', 'focal_pairs_before_direction_filter', 'pairs_with_available_direction', 'same_direction_pairs', 'different_direction_pairs', 'unavailable_direction_pairs', 'treatment_regime_counts', 'control_regime_counts', 'feature_timestamp_mapping_passed']
+
+MANIFEST: data\processed\v21\v21_3\prior_direction\manifests\v21_3_3_manifest.json
+{
+  "project": "ATLAS",
+  "analysis": "V21.3.3",
+  "title": "Prior Direction Regime Analysis",
+  "started_at_utc": "2026-12-15T05:08:28.269895+00:00",
+  "finished_at_utc": "2026-12-15T05:08:35.069390+00:00",
+  "status": "COMPLETE",
+  "event_type": "APPROACH_050",
+  "event_side": "FROM_BELOW",
+  "specification": "TOTAL_ASSOCIATION",
+  "thresholds": [
+    25,
+    35
+  ],
+  "horizons": [
+    3,
+    6
+  ],
+  "direction_windows": [
+    5,
+    2,
+    3
+  ],
+  "primary_direction_window": 5,
+  "direction_feature_template": "pre_m5_directional_return_atr_{}",
+  "direction_categories": {
+    "Strong_Bearish": "<= -1.0 ATR",
+    "Moderate_Bearish": "-1.0 < return <= -0.25 ATR",
+    "Neutral": "-0.25 < return < +0.25 ATR",
+    "Moderate_Bullish": "+0.25 <= return < +1.0 ATR",
+    "Strong_Bullish": ">= +1.0 ATR"
+  },
+  "primary_sample": "SAME_DIRECTION",
+  "sensitivity_sample": "ALL_PAIRS_BY_TREATMENT_DIRECTION",
+  "bootstrap_repetitions": 10000,
+  "random_seed": 2133001,
+  "bootstrap_unit": "time_block",
+  "minimum_regime_pairs": 10,
+  "minimum_bootstrap_blocks": 10,
+  "bootstrap_confidence_interval": "95% percentile cluster-bootstrap interval",
+  "heterogeneity_test": "Direct difference between regime-specific mean matched treatment-control differences",
+  "heterogeneity_p_value_method": "Exploratory null-centred block-bootstrap deviation test",
+  "multiple_testing_correction": "Holm-Bonferroni within each threshold, horizon, direction-window and sample family",
+  "feature_file": "data\\processed\\v21\\v21_3\\features\\XAUUSD_M5_contextual_features.csv",
+  "matched_pair_directory": "data\\processed\\v21\\v21_2\\matched_controls_v21_2_6_1\\audits",
+  "outputs": {
+    "estimates": "data\\processed\\v21\\v21_3\\prior_direction\\results\\v21_3_3_prior_direction_estimates.csv",
+    "heterogeneity": "data\\processed\\v21\\v21_3\\prior_direction\\results\\v21_3_3_direction_heterogeneity.csv",
+    "diagnostics": "data\\processed\\v21\\v21_3\\prior_direction\\audits\\v21_3_3_input_diagnostics.csv",
+    "analysed_pairs_directory": "data\\processed\\v21\\v21_3\\prior_direction\\audits\\analysed_pairs"
+  },
+  "row_counts": {
+    "estimates": 120,
+    "heterogeneity": 240,
+    "diagnostics": 12
+  },
+  "eligible_regime_estimates": 119,
+  "ineligible_regime_estimates": 1,
+  "eligible_heterogeneity_tests": 236,
+  "ineligible_heterogeneity_tests": 4,
+  "validation_checks": {
+    "estimates_file_exists": true,
+    "heterogeneity_file_exists": true,
+    "diagnostics_file_exists": true,
+    "all_direction_windows_present": true,
+    "all_thresholds_present": true,
+    "all_horizons_present": true,
+    "all_sample_types_present": true,
+    "no_nonfinite_observed_means": true,
+    "holm_values_in_valid_range": true,
+    "all_timestamp_mappings_passed": true,
+    "unavailable_direction_counts_recorded": true,
+    "unavailable_direction_counts_nonnegative": true,
+    "bootstrap_repetitions_correct": true,
+    "primary_window_is_five": true,
+    "direction_thresholds_unchanged": true
+  },
+  "all_validation_checks_passed": true,
+  "limitations": [
+    "Exploratory analysis using previously reused validation data.",
+    "The focal event was selected after earlier exploratory screening.",
+    "Matched observations and forward outcomes may overlap.",
+    "Time-block bootstrap does not guarantee independence between adjacent blocks.",
+    "The number of independent time blocks is limited.",
+    "Direction regimes are fixed analytical categories, not optimized trading thresholds.",
+    "Same-direction matching changes the analysed sample.",
+    "All-pairs sensitivity groups by treatment direction, not both directions.",
+    "Bootstrap p-values are exploratory and should not be treated as definitive small-sample inference.",
+    "Associations do not establish causality or trading profitability.",
+    "Transaction costs and execution constraints are not evaluated."
+  ]
+}
+
+CSV: data\processed\v21\v21_3\prior_direction\results\v21_3_3_direction_heterogeneity.csv
+Columns: 19
+Names: ['threshold', 'horizon_candles', 'direction_window', 'sample_type', 'regime_a', 'regime_b', 'n_pairs_a', 'n_pairs_b', 'n_blocks_a', 'n_blocks_b', 'mean_a_atr', 'mean_b_atr', 'contrast_a_minus_b_atr', 'ci_lower', 'ci_upper', 'p_value_unadjusted', 'bootstrap_valid', 'eligible_for_inference', 'p_value_holm']
+
+CSV: data\processed\v21\v21_3\prior_direction\results\v21_3_3_prior_direction_estimates.csv
+Columns: 15
+Names: ['threshold', 'horizon_candles', 'direction_window', 'sample_type', 'direction_regime', 'n_pairs', 'n_blocks', 'mean_difference_atr', 'median_difference_atr', 'negative_difference_fraction', 'positive_difference_fraction', 'ci_lower', 'ci_upper', 'bootstrap_valid', 'eligible_for_inference']
+
+CSV: data\processed\v21\v21_3\prior_tick_volume\audits\analysed_pairs\v21_3_5_pairs_025_volume.csv
+Columns: 63
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_prior_relative_tick_volume', 'control_prior_relative_tick_volume', 'treatment_prior_tick_volume_change', 'control_prior_tick_volume_change', 'treatment_prior_zero_tick_volume', 'control_prior_zero_tick_volume', 'treatment_relative_volume_regime', 'control_relative_volume_regime', 'treatment_volume_change_regime', 'control_volume_change_regime', 'same_relative_volume_regime', 'same_volume_change_regime', 'relative_volume_available', 'volume_change_available', 'volume_context_available', 'outcome_valid', 'verified_treatment_time', 'verified_control_time', 'unavailable_relative_volume_pair_count', 'unavailable_volume_change_pair_count', 'unavailable_any_volume_pair_count', 'focal_pair_count_before_volume_filter']
+
+CSV: data\processed\v21\v21_3\prior_tick_volume\audits\analysed_pairs\v21_3_5_pairs_035_volume.csv
+Columns: 63
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_prior_relative_tick_volume', 'control_prior_relative_tick_volume', 'treatment_prior_tick_volume_change', 'control_prior_tick_volume_change', 'treatment_prior_zero_tick_volume', 'control_prior_zero_tick_volume', 'treatment_relative_volume_regime', 'control_relative_volume_regime', 'treatment_volume_change_regime', 'control_volume_change_regime', 'same_relative_volume_regime', 'same_volume_change_regime', 'relative_volume_available', 'volume_change_available', 'volume_context_available', 'outcome_valid', 'verified_treatment_time', 'verified_control_time', 'unavailable_relative_volume_pair_count', 'unavailable_volume_change_pair_count', 'unavailable_any_volume_pair_count', 'focal_pair_count_before_volume_filter']
+
+CSV: data\processed\v21\v21_3\prior_tick_volume\audits\v21_3_5_input_diagnostics.csv
+Columns: 16
+Names: ['threshold', 'horizon_candles', 'focal_pairs_before_volume_filter', 'pairs_with_both_volume_dimensions', 'unavailable_relative_volume_pairs', 'unavailable_volume_change_pairs', 'unavailable_either_dimension_pairs', 'same_relative_volume_pairs', 'same_volume_change_pairs', 'treatment_relative_volume_counts', 'control_relative_volume_counts', 'treatment_volume_change_counts', 'control_volume_change_counts', 'treatment_zero_tick_volume_count', 'control_zero_tick_volume_count', 'feature_timestamp_mapping_passed']
+
+MANIFEST: data\processed\v21\v21_3\prior_tick_volume\manifests\v21_3_5_manifest.json
+{
+  "project": "ATLAS",
+  "analysis": "V21.3.5",
+  "title": "Prior Tick-Volume Context Analysis",
+  "started_at_utc": "2026-12-15T05:30:41.513689+00:00",
+  "finished_at_utc": "2026-12-15T05:30:46.783661+00:00",
+  "status": "COMPLETE",
+  "event_type": "APPROACH_050",
+  "event_side": "FROM_BELOW",
+  "specification": "TOTAL_ASSOCIATION",
+  "thresholds": [
+    25,
+    35
+  ],
+  "horizons": [
+    3,
+    6
+  ],
+  "primary_threshold": 35,
+  "primary_horizon": 3,
+  "volume_dimensions": [
+    "RELATIVE_TICK_VOLUME",
+    "TICK_VOLUME_CHANGE"
+  ],
+  "relative_volume_feature": "pre_m5_relative_tick_volume",
+  "volume_change_feature": "pre_m5_tick_volume_change",
+  "zero_volume_feature": "pre_m5_zero_tick_volume",
+  "relative_volume_categories": {
+    "Low_Volume": "Relative tick volume below 0.80.",
+    "Normal_Volume": "Relative tick volume between 0.80 and 1.20 inclusive.",
+    "High_Volume": "Relative tick volume above 1.20."
+  },
+  "relative_volume_thresholds": {
+    "low_upper_exclusive": 0.8,
+    "high_lower_exclusive": 1.2
+  },
+  "volume_change_categories": {
+    "Decreasing": "Tick-volume change below negative floating-point tolerance.",
+    "Unchanged": "Absolute tick-volume change within floating-point tolerance.",
+    "Increasing": "Tick-volume change above positive floating-point tolerance."
+  },
+  "volume_change_tolerance": 1e-12,
+  "primary_sample": "SAME_REGIME",
+  "sensitivity_sample": "ALL_PAIRS_BY_TREATMENT_REGIME",
+  "bootstrap_repetitions": 10000,
+  "random_seed": 2135001,
+  "bootstrap_unit": "time_block",
+  "minimum_regime_pairs": 10,
+  "minimum_bootstrap_blocks": 10,
+  "bootstrap_confidence_interval": "95% percentile cluster-bootstrap interval",
+  "heterogeneity_test": "Direct difference between volume-regime-specific mean matched treatment-control differences.",
+  "heterogeneity_p_value_method": "Exploratory null-centred block-bootstrap deviation test.",
+  "multiple_testing_correction": "Holm-Bonferroni within each volume dimension, threshold, horizon and sample family.",
+  "feature_file": "data\\processed\\v21\\v21_3\\features\\XAUUSD_M5_contextual_features.csv",
+  "matched_pair_directory": "data\\processed\\v21\\v21_2\\matched_controls_v21_2_6_1\\audits",
+  "outputs": {
+    "estimates": "data\\processed\\v21\\v21_3\\prior_tick_volume\\results\\v21_3_5_prior_tick_volume_estimates.csv",
+    "heterogeneity": "data\\processed\\v21\\v21_3\\prior_tick_volume\\results\\v21_3_5_volume_heterogeneity.csv",
+    "diagnostics": "data\\processed\\v21\\v21_3\\prior_tick_volume\\audits\\v21_3_5_input_diagnostics.csv",
+    "analysed_pairs_directory": "data\\processed\\v21\\v21_3\\prior_tick_volume\\audits\\analysed_pairs"
+  },
+  "row_counts": {
+    "estimates": 44,
+    "heterogeneity": 40,
+    "diagnostics": 4
+  },
+  "eligible_regime_estimates": 40,
+  "ineligible_regime_estimates": 4,
+  "eligible_heterogeneity_tests": 32,
+  "ineligible_heterogeneity_tests": 8,
+  "validation_checks": {
+    "estimates_file_exists": true,
+    "heterogeneity_file_exists": true,
+    "diagnostics_file_exists": true,
+    "all_thresholds_present": true,
+    "all_horizons_present": true,
+    "all_sample_types_present": true,
+    "all_volume_dimensions_present": true,
+    "relative_volume_categories_defined": true,
+    "volume_change_categories_defined": true,
+    "no_unrecognized_volume_categories": true,
+    "no_nonfinite_observed_means": true,
+    "holm_values_in_valid_range": true,
+    "all_timestamp_mappings_passed": true,
+    "unavailable_volume_counts_recorded": true,
+    "unavailable_volume_counts_nonnegative": true,
+    "zero_volume_counts_recorded": true,
+    "bootstrap_repetitions_correct": true,
+    "relative_volume_thresholds_unchanged": true,
+    "volume_change_tolerance_unchanged": true,
+    "primary_threshold_present": true,
+    "primary_horizon_present": true
+  },
+  "all_validation_checks_passed": true,
+  "limitations": [
+    "Exploratory analysis using previously reused validation data.",
+    "The focal event was selected after earlier exploratory screening.",
+    "Matched observations and forward outcomes may overlap.",
+    "Time-block bootstrap does not guarantee independence between adjacent blocks.",
+    "The number of independent time blocks is limited.",
+    "Relative-volume thresholds are fixed descriptive classifications.",
+    "Tick volume is a broker-feed activity proxy, not centralized exchange volume.",
+    "Volume change is a sensitivity measure and may be noisy.",
+    "Zero tick volume is recorded separately and is not treated as a volume regime.",
+    "Same-regime matching changes the analysed sample.",
+    "All-pairs sensitivity groups by treatment regime, not both treatment and control regimes.",
+    "Bootstrap p-values are exploratory and should not be treated as definitive small-sample inference.",
+    "Associations do not establish causality or trading profitability.",
+    "Transaction costs and execution constraints are not evaluated."
+  ]
+}
+
+CSV: data\processed\v21\v21_3\prior_tick_volume\results\v21_3_5_prior_tick_volume_estimates.csv
+Columns: 15
+Names: ['volume_dimension', 'threshold', 'horizon_candles', 'sample_type', 'volume_regime', 'n_pairs', 'n_blocks', 'mean_difference_atr', 'median_difference_atr', 'negative_difference_fraction', 'positive_difference_fraction', 'ci_lower', 'ci_upper', 'bootstrap_valid', 'eligible_for_inference']
+
+CSV: data\processed\v21\v21_3\prior_tick_volume\results\v21_3_5_volume_heterogeneity.csv
+Columns: 19
+Names: ['volume_dimension', 'threshold', 'horizon_candles', 'sample_type', 'regime_a', 'regime_b', 'n_pairs_a', 'n_pairs_b', 'n_blocks_a', 'n_blocks_b', 'mean_a_atr', 'mean_b_atr', 'contrast_a_minus_b_atr', 'ci_lower', 'ci_upper', 'p_value_unadjusted', 'bootstrap_valid', 'eligible_for_inference', 'p_value_holm']
+
+CSV: data\processed\v21\v21_3\session_context\audits\analysed_pairs\v21_3_6_pairs_025_session.csv
+Columns: 49
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_session', 'control_session', 'same_session', 'verified_treatment_time', 'verified_control_time', 'treatment_session_available', 'control_session_available', 'both_sessions_inferential']
+
+CSV: data\processed\v21\v21_3\session_context\audits\analysed_pairs\v21_3_6_pairs_035_session.csv
+Columns: 49
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'match_distance', 'temporal_separation_candles', 'temporal_separation_minutes', 'treatment_time', 'control_time', 'horizon_candles', 'treatment_valid', 'treatment_forward_return_atr', 'treatment_long_mfe_atr', 'treatment_long_mae_atr', 'treatment_short_mfe_atr', 'treatment_short_mae_atr', 'control_valid', 'control_forward_return_atr', 'control_long_mfe_atr', 'control_long_mae_atr', 'control_short_mfe_atr', 'control_short_mae_atr', 'valid_pair', 'difference_forward_return_atr', 'difference_long_mfe_atr', 'difference_long_mae_atr', 'difference_short_mfe_atr', 'difference_short_mae_atr', 'direction_adjusted_treatment_return', 'direction_adjusted_control_return', 'direction_adjusted_return_difference', 'directional_treatment_mfe', 'directional_control_mfe', 'directional_treatment_mae', 'directional_control_mae', 'directional_mfe_difference', 'directional_mae_difference', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_session', 'control_session', 'same_session', 'verified_treatment_time', 'verified_control_time', 'treatment_session_available', 'control_session_available', 'both_sessions_inferential']
+
+CSV: data\processed\v21\v21_3\session_context\audits\v21_3_6_input_diagnostics.csv
+Columns: 15
+Names: ['threshold', 'horizon_candles', 'focal_valid_pairs', 'pairs_with_inferential_treatment_session', 'pairs_with_inferential_control_session', 'pairs_with_both_inferential_sessions', 'pairs_with_other_or_unavailable_session', 'same_session_pairs_all_labels', 'same_session_pairs_inferential', 'different_session_pairs', 'treatment_session_counts', 'control_session_counts', 'same_session_counts', 'analysed_pairs_with_inferential_treatment_session', 'feature_timestamp_mapping_passed']
+
+MANIFEST: data\processed\v21\v21_3\session_context\manifests\v21_3_6_manifest.json
+{
+  "project": "ATLAS",
+  "analysis": "V21.3.6",
+  "title": "Session Context Analysis",
+  "started_at_utc": "2026-12-15T05:39:15.014062+00:00",
+  "finished_at_utc": "2026-12-15T05:39:18.225262+00:00",
+  "status": "COMPLETE",
+  "event_type": "APPROACH_050",
+  "event_side": "FROM_BELOW",
+  "specification": "TOTAL_ASSOCIATION",
+  "thresholds": [
+    25,
+    35
+  ],
+  "horizons": [
+    3,
+    6
+  ],
+  "primary_threshold": 35,
+  "primary_horizon": 3,
+  "session_feature": "session",
+  "inferential_sessions": [
+    "Asia",
+    "London",
+    "London_NewYork_Overlap",
+    "NewYork"
+  ],
+  "non_inferential_sessions": [
+    "Other"
+  ],
+  "session_definitions": "Session labels are inherited unchanged from the V21.3.1 contextual feature file.",
+  "primary_sample": "SAME_SESSION",
+  "sensitivity_sample": "ALL_PAIRS_BY_TREATMENT_SESSION",
+  "bootstrap_repetitions": 10000,
+  "random_seed": 2136001,
+  "bootstrap_unit": "time_block",
+  "minimum_regime_pairs": 10,
+  "minimum_bootstrap_blocks": 10,
+  "bootstrap_confidence_interval": "95% percentile cluster-bootstrap interval",
+  "heterogeneity_test": "Direct difference between session-specific mean matched treatment-control differences.",
+  "heterogeneity_p_value_method": "Exploratory null-centred block-bootstrap deviation test.",
+  "multiple_testing_correction": "Holm-Bonferroni within each threshold, horizon and sample family.",
+  "feature_file": "data\\processed\\v21\\v21_3\\features\\XAUUSD_M5_contextual_features.csv",
+  "matched_pair_directory": "data\\processed\\v21\\v21_2\\matched_controls_v21_2_6_1\\audits",
+  "outputs": {
+    "estimates": "data\\processed\\v21\\v21_3\\session_context\\results\\v21_3_6_session_context_estimates.csv",
+    "heterogeneity": "data\\processed\\v21\\v21_3\\session_context\\results\\v21_3_6_session_heterogeneity.csv",
+    "diagnostics": "data\\processed\\v21\\v21_3\\session_context\\audits\\v21_3_6_input_diagnostics.csv",
+    "analysed_pairs_directory": "data\\processed\\v21\\v21_3\\session_context\\audits\\analysed_pairs"
+  },
+  "row_counts": {
+    "estimates": 32,
+    "heterogeneity": 48,
+    "diagnostics": 4
+  },
+  "eligible_session_estimates": 32,
+  "ineligible_session_estimates": 0,
+  "eligible_heterogeneity_tests": 48,
+  "ineligible_heterogeneity_tests": 0,
+  "validation_checks": {
+    "estimates_file_exists": true,
+    "heterogeneity_file_exists": true,
+    "diagnostics_file_exists": true,
+    "all_thresholds_present": true,
+    "all_horizons_present": true,
+    "all_sample_types_present": true,
+    "all_inferential_sessions_defined": true,
+    "no_unrecognized_estimate_sessions": true,
+    "other_excluded_from_inference": true,
+    "no_nonfinite_observed_means": true,
+    "holm_values_in_valid_range": true,
+    "all_timestamp_mappings_passed": true,
+    "session_diagnostics_recorded": true,
+    "diagnostics_are_horizon_specific": true,
+    "session_pair_counts_nonnegative": true,
+    "bootstrap_repetitions_correct": true,
+    "minimum_pair_threshold_unchanged": true,
+    "minimum_block_threshold_unchanged": true,
+    "primary_threshold_present": true,
+    "primary_horizon_present": true,
+    "direct_session_comparisons_present": true
+  },
+  "all_validation_checks_passed": true,
+  "limitations": [
+    "Exploratory analysis using previously reused validation data.",
+    "The focal event was selected after earlier exploratory screening.",
+    "Matched observations and forward outcomes may overlap.",
+    "Time-block bootstrap does not guarantee independence between adjacent blocks.",
+    "The number of independent time blocks is limited.",
+    "Session labels are operational proxies inherited from V21.3.1.",
+    "London and New York session definitions are timezone-aware and may shift with daylight-saving time.",
+    "Other observations are retained in diagnostics but excluded from inferential session estimates.",
+    "Same-session matching changes the analysed sample.",
+    "All-pairs sensitivity groups by treatment session, not both treatment and control sessions.",
+    "Bootstrap p-values are exploratory and should not be treated as definitive small-sample inference.",
+    "Associations do not establish causality or trading profitability.",
+    "Transaction costs and execution constraints are not evaluated."
+  ]
+}
+
+CSV: data\processed\v21\v21_3\session_context\results\v21_3_6_session_context_estimates.csv
+Columns: 14
+Names: ['threshold', 'horizon_candles', 'sample_type', 'session', 'n_pairs', 'n_blocks', 'mean_difference_atr', 'median_difference_atr', 'negative_difference_fraction', 'positive_difference_fraction', 'ci_lower', 'ci_upper', 'bootstrap_valid', 'eligible_for_inference']
+
+CSV: data\processed\v21\v21_3\session_context\results\v21_3_6_session_heterogeneity.csv
+Columns: 18
+Names: ['threshold', 'horizon_candles', 'sample_type', 'session_a', 'session_b', 'n_pairs_a', 'n_pairs_b', 'n_blocks_a', 'n_blocks_b', 'mean_a_atr', 'mean_b_atr', 'contrast_a_minus_b_atr', 'ci_lower', 'ci_upper', 'p_value_unadjusted', 'bootstrap_valid', 'eligible_for_inference', 'p_value_holm']
+
+CSV: data\processed\v21\v21_3\volatility_regimes\audits\v21_3_2_analyzed_pairs_025_h03_ALL_PAIRS.csv
+Columns: 24
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'treatment_time', 'control_time', 'horizon_candles', 'valid_pair', 'difference_forward_return_atr', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_feature_time', 'control_feature_time', 'treatment_regime', 'control_regime', 'treatment_context_available', 'control_context_available', 'treatment_threshold_available', 'control_threshold_available', 'same_regime', 'analysis_difference', 'analysis_regime']
+
+CSV: data\processed\v21\v21_3\volatility_regimes\audits\v21_3_2_analyzed_pairs_025_h03_SAME_REGIME.csv
+Columns: 24
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'treatment_time', 'control_time', 'horizon_candles', 'valid_pair', 'difference_forward_return_atr', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_feature_time', 'control_feature_time', 'treatment_regime', 'control_regime', 'treatment_context_available', 'control_context_available', 'treatment_threshold_available', 'control_threshold_available', 'same_regime', 'analysis_difference', 'analysis_regime']
+
+CSV: data\processed\v21\v21_3\volatility_regimes\audits\v21_3_2_analyzed_pairs_025_h06_ALL_PAIRS.csv
+Columns: 24
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'treatment_time', 'control_time', 'horizon_candles', 'valid_pair', 'difference_forward_return_atr', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_feature_time', 'control_feature_time', 'treatment_regime', 'control_regime', 'treatment_context_available', 'control_context_available', 'treatment_threshold_available', 'control_threshold_available', 'same_regime', 'analysis_difference', 'analysis_regime']
+
+CSV: data\processed\v21\v21_3\volatility_regimes\audits\v21_3_2_analyzed_pairs_025_h06_SAME_REGIME.csv
+Columns: 24
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'treatment_time', 'control_time', 'horizon_candles', 'valid_pair', 'difference_forward_return_atr', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_feature_time', 'control_feature_time', 'treatment_regime', 'control_regime', 'treatment_context_available', 'control_context_available', 'treatment_threshold_available', 'control_threshold_available', 'same_regime', 'analysis_difference', 'analysis_regime']
+
+CSV: data\processed\v21\v21_3\volatility_regimes\audits\v21_3_2_analyzed_pairs_035_h03_ALL_PAIRS.csv
+Columns: 24
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'treatment_time', 'control_time', 'horizon_candles', 'valid_pair', 'difference_forward_return_atr', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_feature_time', 'control_feature_time', 'treatment_regime', 'control_regime', 'treatment_context_available', 'control_context_available', 'treatment_threshold_available', 'control_threshold_available', 'same_regime', 'analysis_difference', 'analysis_regime']
+
+CSV: data\processed\v21\v21_3\volatility_regimes\audits\v21_3_2_analyzed_pairs_035_h03_SAME_REGIME.csv
+Columns: 24
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'treatment_time', 'control_time', 'horizon_candles', 'valid_pair', 'difference_forward_return_atr', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_feature_time', 'control_feature_time', 'treatment_regime', 'control_regime', 'treatment_context_available', 'control_context_available', 'treatment_threshold_available', 'control_threshold_available', 'same_regime', 'analysis_difference', 'analysis_regime']
+
+CSV: data\processed\v21\v21_3\volatility_regimes\audits\v21_3_2_analyzed_pairs_035_h06_ALL_PAIRS.csv
+Columns: 24
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'treatment_time', 'control_time', 'horizon_candles', 'valid_pair', 'difference_forward_return_atr', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_feature_time', 'control_feature_time', 'treatment_regime', 'control_regime', 'treatment_context_available', 'control_context_available', 'treatment_threshold_available', 'control_threshold_available', 'same_regime', 'analysis_difference', 'analysis_regime']
+
+CSV: data\processed\v21\v21_3\volatility_regimes\audits\v21_3_2_analyzed_pairs_035_h06_SAME_REGIME.csv
+Columns: 24
+Names: ['treatment_index', 'control_index', 'time_block', 'segment_id', 'treatment_time', 'control_time', 'horizon_candles', 'valid_pair', 'difference_forward_return_atr', 'threshold', 'event_type', 'event_side', 'specification', 'treatment_feature_time', 'control_feature_time', 'treatment_regime', 'control_regime', 'treatment_context_available', 'control_context_available', 'treatment_threshold_available', 'control_threshold_available', 'same_regime', 'analysis_difference', 'analysis_regime']
+
+CSV: data\processed\v21\v21_3\volatility_regimes\audits\v21_3_2_input_diagnostics.csv
+Columns: 8
+Names: ['threshold', 'input_rows', 'focal_valid_rows', 'excluded_invalid_context', 'excluded_invalid_regime', 'excluded_invalid_outcome', 'timestamp_mismatches_treatment', 'timestamp_mismatches_control']
+
+MANIFEST: data\processed\v21\v21_3\volatility_regimes\manifests\v21_3_2_manifest.json
+{
+  "version": "V21.3.2",
+  "created_utc": "2026-12-15T04:42:41.802995+00:00",
+  "event_type": "APPROACH_050",
+  "event_side": "FROM_BELOW",
+  "specification": "TOTAL_ASSOCIATION",
+  "thresholds": [
+    25,
+    35
+  ],
+  "horizons": [
+    3,
+    6
+  ],
+  "regimes": [
+    "Q1_Low",
+    "Q2_Lower_Middle",
+    "Q3_Upper_Middle",
+    "Q4_High"
+  ],
+  "bootstrap_repetitions": 10000,
+  "random_seed": 2132001,
+  "bootstrap_method": "Time-block cluster bootstrap with replacement",
+  "primary_sample": "Same-regime matched treatment-control pairs",
+  "sensitivity_sample": "All valid matched pairs stratified by treatment regime",
+  "heterogeneity_test": "Pairwise differences between regime-specific mean paired return differences",
+  "multiple_testing": "Holm correction across six pairwise regime comparisons within each threshold, horizon and sample",
+  "confidence_level": 0.95,
+  "minimum_regime_pairs": 10,
+  "input_files": {
+    "features": "data\\processed\\v21\\v21_3\\features\\XAUUSD_M5_contextual_features.csv",
+    "matched_pairs_directory": "data\\processed\\v21\\v21_2\\matched_controls_v21_2_6_1\\audits"
+  },
+  "input_sha256": {
+    "features": "2df97d465460e3159280829c5732ee45e1304ec562f3909ef5eac8fa6a237b58",
+    "matched_pairs_25": "29d7228898a40a17ddc09c3d79d4d2879b67abf45158ea0aeb98afd8d68b9f03",
+    "matched_pairs_35": "c1eb9a785b4f1859448cd52c35b6af6062dc4042d93eb3895c49b8113137d996"
+  },
+  "outputs": {
+    "regime_estimates": "data\\processed\\v21\\v21_3\\volatility_regimes\\results\\v21_3_2_volatility_regime_estimates.csv",
+    "regime_heterogeneity": "data\\processed\\v21\\v21_3\\volatility_regimes\\results\\v21_3_2_regime_heterogeneity.csv",
+    "input_diagnostics": "data\\processed\\v21\\v21_3\\volatility_regimes\\audits\\v21_3_2_input_diagnostics.csv"
+  },
+  "validation_checks": {
+    "All expected thresholds analysed": true,
+    "All expected horizons analysed": true,
+    "All four regimes represented in output": true,
+    "No non-finite reported means": true,
+    "No invalid adjusted p-values": true,
+    "All bootstrap repetitions requested": true
+  },
+  "limitations": [
+    "Exploratory conditional associations, not causal effects.",
+    "The validation period has been reused in earlier V19, V20 and V21.2 analyses.",
+    "The focal event was selected after earlier exploratory comparisons.",
+    "Matched observations and forward outcome windows may overlap.",
+    "Time-block bootstrap does not eliminate all dependence between adjacent blocks.",
+    "All-pair treatment-regime estimates can contain cross-regime treatment-control comparisons.",
+    "Same-regime restriction changes the matched sample and may introduce selection effects.",
+    "No transaction costs or execution assumptions are included."
+  ]
+}
+
+CSV: data\processed\v21\v21_3\volatility_regimes\results\v21_3_2_regime_heterogeneity.csv
+Columns: 14
+Names: ['threshold', 'horizon_candles', 'sample_type', 'regime_a', 'regime_b', 'pairs_a', 'pairs_b', 'effect_a', 'effect_b', 'effect_difference_a_minus_b', 'bootstrap_ci_lower', 'bootstrap_ci_upper', 'bootstrap_p_value', 'holm_adjusted_p_value']
+
+CSV: data\processed\v21\v21_3\volatility_regimes\results\v21_3_2_volatility_regime_estimates.csv
+Columns: 13
+Names: ['threshold', 'horizon_candles', 'sample_type', 'regime', 'matched_pairs', 'unique_time_blocks', 'mean_difference_atr', 'median_difference_atr', 'positive_difference_fraction', 'std_difference_atr', 'bootstrap_ci_lower', 'bootstrap_ci_upper', 'bootstrap_repetitions']
+
+====================================================================================================
+INVENTORY COMPLETE
+====================================================================================================
+((atlas_env) )
