@@ -1,0 +1,207 @@
+# ATLAS V21.4.0
+## Combined Predictive Evaluation
+
+### 1. Research objective
+
+Determine whether support/resistance region information and contextual market features provide incremental predictive information about future XAUUSD price behaviour beyond ordinary price-action features.
+
+The central hypothesis is:
+
+Adding region information to a model containing ordinary price, candle, volatility, and market-context features improves out-of-sample predictive performance.
+
+The research must be capable of rejecting this hypothesis.
+
+### 2. Prediction targets
+
+Use M5 as the primary decision timeframe.
+
+For every eligible M5 observation, calculate forward outcomes at:
+
+- 3 candles
+- 6 candles
+- 12 candles
+
+The primary target is the forward close-to-close return normalized by ATR available at the prediction time:
+
+Forward return (ATR) = (future close − current close) / previous ATR14.
+
+Secondary targets:
+
+- Probability of a positive forward return.
+- Probability of a negative forward return.
+- Forward maximum favourable excursion.
+- Forward maximum adverse excursion.
+
+The 3-candle horizon is primary. The 6- and 12-candle horizons are secondary.
+
+Future outcomes must not cross invalid data gaps.
+
+### 3. Model comparison
+
+Build five progressively richer feature sets.
+
+**Model A — Basic price action**
+
+- Recent returns.
+- Candle direction.
+- Recent directional movement.
+
+**Model B — Volatility context**
+
+Model A plus:
+
+- ATR.
+- ATR-relative candle range.
+- Recent volatility.
+- Volatility regime.
+
+**Model C — Candlestick information**
+
+Model B plus:
+
+- Body and wick proportions.
+- Closing position.
+- Candle patterns.
+- Consecutive candle behaviour.
+- Relative tick volume.
+
+**Model D — Broader market context**
+
+Model C plus:
+
+- Trading session.
+- M15 context.
+- H1 context.
+- Higher-timeframe direction.
+- Higher-timeframe volatility.
+- Higher-timeframe candle anatomy.
+
+**Model E — Region information**
+
+Model D plus:
+
+- Distance to nearest active support region.
+- Distance to nearest active resistance region.
+- Region width.
+- Region midpoint distance.
+- Region age and persistence.
+- Constituent zone count.
+- Region interaction history.
+- Approach direction and interaction state, where available.
+
+The key comparison is Model E against Model D.
+
+This isolates the incremental contribution of region information.
+
+### 4. Two separate prediction experiments
+
+Do not mix these experiments.
+
+**Experiment 1 — General market prediction**
+
+Use all eligible M5 observations.
+
+Question: Does region information improve prediction across ordinary market conditions?
+
+**Experiment 2 — Region-event prediction**
+
+Use eligible region-interaction observations.
+
+Question: Does contextual information improve prediction when price approaches or interacts with a region?
+
+The second experiment is conditional on region events. It cannot replace the general market experiment.
+
+### 5. Evaluation design
+
+Use chronological walk-forward evaluation.
+
+- Train on earlier observations.
+- Validate on subsequent observations.
+- Test on later observations.
+- Repeat across multiple chronological windows.
+
+The existing validation period has already been used in V19–V21.3. It must not be represented as a pristine holdout.
+
+Use purging and embargoes to prevent overlapping forward outcome windows from contaminating evaluation boundaries.
+
+All feature transformations, scaling, imputation, feature selection, and model fitting must be learned using training data only.
+
+### 6. Evaluation metrics
+
+For regression:
+
+- Mean absolute error.
+- Root mean squared error.
+- Out-of-sample R-squared.
+- Mean directional error.
+- Performance by volatility regime.
+
+For direction classification:
+
+- Balanced accuracy.
+- Precision and recall.
+- ROC-AUC.
+- Brier score.
+- Calibration.
+
+Evaluate every model on exactly the same eligible observations.
+
+Report both aggregate results and variation across chronological test windows.
+
+### 7. Model complexity
+
+Begin with interpretable baselines:
+
+- Historical mean or zero-return baseline.
+- Linear regression.
+- Logistic regression for directional classification.
+- Random forest as a nonlinear benchmark.
+
+Do not begin with deep learning.
+
+A more complicated model must demonstrate measurable improvement over simpler alternatives.
+
+### 8. Statistical safeguards
+
+- Preserve chronological ordering.
+- Prevent future information from entering features.
+- Purge overlapping labels around evaluation boundaries.
+- Respect candle completion times for higher-timeframe features.
+- Preserve market gaps.
+- Avoid fitting transformations on the complete dataset.
+- Record all exclusions.
+- Compare models on identical samples.
+- Report uncertainty across walk-forward windows.
+- Avoid selecting models based on a single favourable test period.
+
+### 9. Decision criteria
+
+Region information will be considered potentially useful only if Model E demonstrates:
+
+1. Improvement over Model D on unseen chronological observations.
+2. Consistency across multiple evaluation windows.
+3. Improvement that is not explained by a single volatility regime.
+4. Reasonable calibration and stability.
+5. Evidence that survives appropriate uncertainty analysis.
+
+A statistically significant result alone is insufficient.
+
+### 10. Research phases
+
+- V21.4.0 — Research specification.
+- V21.4.1 — Data and feature availability audit.
+- V21.4.2 — Forward target construction.
+- V21.4.3 — Region feature construction.
+- V21.4.4 — Leakage and chronological split audit.
+- V21.4.5 — Baseline model evaluation.
+- V21.4.6 — Incremental feature-set comparison.
+- V21.4.7 — Walk-forward robustness.
+- V21.4.8 — Integrated predictive evidence report.
+
+### 11. Final objective
+
+Determine whether ATLAS possesses predictive information beyond ordinary price action.
+
+If region information contributes nothing measurable, simplify the system.
+
+If it contributes reliable information, retain it and investigate whether that information can support a realistic trading strategy.
