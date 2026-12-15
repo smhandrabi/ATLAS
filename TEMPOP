@@ -1,0 +1,1055 @@
+====================================================================================================
+ATLAS V21.3.7 - HIGHER-TIMEFRAME CONTEXT ANALYSIS
+====================================================================================================
+Started: 2026-12-15T05:53:32.930874+00:00
+Thresholds: [25, 35]
+Horizons: [3, 6]
+Primary threshold: 35
+Primary horizon: 3
+Dimensions: ['M15_DIRECTION', 'H1_DIRECTION', 'M15_VOLATILITY', 'H1_VOLATILITY', 'M15_ANATOMY', 'H1_ANATOMY', 'MTF_AGREEMENT']
+Bootstrap repetitions: 10000
+Random seed: 2137001
+Primary sample: SAME_REGIME
+Sensitivity sample: ALL_PAIRS_BY_TREATMENT_REGIME
+
+====================================================================================================
+LOADING HIGHER-TIMEFRAME FEATURES
+====================================================================================================
+Rows: 135618
+Columns loaded: 22
+
+M15/H1 completion timestamp validation: PASSED
+M15/H1 maximum context-age validation: PASSED
+
+Context availability:
+M15 134140 / 135618
+H1 130132 / 135618
+
+Context category counts:
+
+m15_candle_direction
+m15_candle_direction
+Bullish        68268
+Bearish        65674
+Unavailable     1478
+Neutral          198
+
+h1_candle_direction
+h1_candle_direction
+Bullish        67119
+Bearish        62961
+Unavailable     5486
+Neutral           52
+
+m15_volatility_regime
+m15_volatility_regime
+Q4_High            37644
+Q1_Low             34831
+Q3_Upper_Middle    31520
+Q2_Lower_Middle    29821
+Unavailable         1802
+
+h1_volatility_regime
+h1_volatility_regime
+Q4_High            38578
+Q1_Low             36748
+Q2_Lower_Middle    27343
+Q3_Upper_Middle    27029
+Unavailable         5920
+
+m15_anatomy
+m15_anatomy
+Balanced               91370
+Lower_Wick_Dominant    22322
+Upper_Wick_Dominant    20427
+Unavailable             1499
+
+h1_anatomy
+h1_anatomy
+Balanced               88553
+Lower_Wick_Dominant    21731
+Upper_Wick_Dominant    19844
+Unavailable             5490
+
+mtf_agreement
+mtf_agreement
+Mixed              74975
+Aligned_Bullish    28679
+Aligned_Bearish    25890
+Unavailable         6074
+
+====================================================================================================
+THRESHOLD 25
+====================================================================================================
+Loaded matched rows: 100619
+
+====================================================================================================
+PREPARING MATCHED PAIRS | THRESHOLD 25
+====================================================================================================
+Original matched rows: 100619
+Focal valid matched rows: 571
+
+Treatment and control timestamp mappings: PASSED
+
+====================================================================================================
+THRESHOLD 25 | HORIZON 3
+====================================================================================================
+Focal valid matched pairs: 286
+
+====================================================================================================
+M15_DIRECTION | THRESHOLD 25 | HORIZON 3
+====================================================================================================
+Treatment context available: 286
+Control context available: 286
+Same-regime pairs: 181
+
+Sample: SAME_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish      104        29            -0.383122 -0.740365 -0.041530                    True
+Bearish       77        24            -0.392470 -0.996978  0.115991                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish                0.009347 -0.654724  0.770859            0.977702                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish      154        29            -0.330567 -0.607882 -0.053468                    True
+Bearish      132        27            -0.195020 -0.634868  0.173021                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish               -0.135547 -0.604723  0.423875            0.592241                    True
+
+====================================================================================================
+H1_DIRECTION | THRESHOLD 25 | HORIZON 3
+====================================================================================================
+Treatment context available: 277
+Control context available: 283
+Same-regime pairs: 153
+
+Sample: SAME_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish       69        23            -0.533342 -1.028500 -0.040837                    True
+Bearish       84        24             0.116271 -0.248645  0.482968                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish               -0.649613 -1.243975 -0.034273            0.035796                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish      141        28            -0.529908 -0.849326 -0.215667                    True
+Bearish      136        26            -0.007157 -0.256168  0.219979                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish               -0.522751 -0.873815 -0.133014            0.005899                    True
+
+====================================================================================================
+M15_VOLATILITY | THRESHOLD 25 | HORIZON 3
+====================================================================================================
+Treatment context available: 286
+Control context available: 286
+Same-regime pairs: 209
+
+Sample: SAME_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       62        16            -0.575907 -1.011658 -0.111414                    True
+Q2_Lower_Middle       32        13             0.092432 -0.330570  0.633178                    True
+Q3_Upper_Middle       36        12            -0.840307 -1.369384 -0.433496                    True
+        Q4_High       79        22            -0.134814 -0.716765  0.294621                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.668339 -1.380412  0.001843            0.056894                    True
+         Q1_Low Q3_Upper_Middle                0.264400 -0.259040  0.897626            0.357564                    True
+         Q1_Low         Q4_High               -0.441093 -1.041363  0.271500            0.190181                    True
+Q2_Lower_Middle Q3_Upper_Middle                0.932739  0.327432  1.710757            0.013699                    True
+Q2_Lower_Middle         Q4_High                0.227246 -0.392821  1.037749            0.532747                    True
+Q3_Upper_Middle         Q4_High               -0.705493 -1.359939 -0.038228            0.036496                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       77        19            -0.549774 -0.927495 -0.172225                    True
+Q2_Lower_Middle       53        16             0.026737 -0.381992  0.453830                    True
+Q3_Upper_Middle       56        18            -0.655962 -0.946485 -0.313717                    True
+        Q4_High      100        23             0.009994 -0.413923  0.395497                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.576511 -1.168657  0.017961            0.055794                    True
+         Q1_Low Q3_Upper_Middle                0.106188 -0.346028  0.545014            0.637436                    True
+         Q1_Low         Q4_High               -0.559768 -1.079517  0.001141            0.042796                    True
+Q2_Lower_Middle Q3_Upper_Middle                0.682699  0.183726  1.153293            0.008999                    True
+Q2_Lower_Middle         Q4_High                0.016743 -0.584824  0.653286            0.952405                    True
+Q3_Upper_Middle         Q4_High               -0.665956 -1.120924 -0.162958            0.007699                    True
+
+====================================================================================================
+H1_VOLATILITY | THRESHOLD 25 | HORIZON 3
+====================================================================================================
+Treatment context available: 277
+Control context available: 283
+Same-regime pairs: 226
+
+Sample: SAME_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       75        15            -0.665602 -0.973675 -0.306024                    True
+Q2_Lower_Middle       36        15             0.161402 -0.304478  0.845184                    True
+Q3_Upper_Middle       40        13            -0.076573 -0.570668  0.480379                    True
+        Q4_High       75        17            -0.239183 -0.884324  0.331126                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.827004 -1.649706 -0.181794            0.029297                    True
+         Q1_Low Q3_Upper_Middle               -0.589029 -1.246468  0.026246            0.071993                    True
+         Q1_Low         Q4_High               -0.426419 -1.054036  0.260280            0.217178                    True
+Q2_Lower_Middle Q3_Upper_Middle                0.237975 -0.418733  1.070904            0.531447                    True
+Q2_Lower_Middle         Q4_High                0.400585 -0.317558  1.332148            0.339266                    True
+Q3_Upper_Middle         Q4_High                0.162610 -0.640603  1.086312            0.724428                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       89        18            -0.550165 -0.814902 -0.231972                    True
+Q2_Lower_Middle       51        18            -0.227791 -0.625115  0.234746                    True
+Q3_Upper_Middle       53        14            -0.051509 -0.518925  0.411613                    True
+        Q4_High       84        18            -0.147360 -0.667104  0.350743                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.322374 -0.890313  0.212455            0.248375                    True
+         Q1_Low Q3_Upper_Middle               -0.498657 -1.027302  0.051598            0.069993                    True
+         Q1_Low         Q4_High               -0.402805 -0.946766  0.161648            0.153885                    True
+Q2_Lower_Middle Q3_Upper_Middle               -0.176282 -0.766367  0.483953            0.585441                    True
+Q2_Lower_Middle         Q4_High               -0.080430 -0.682233  0.588237            0.808319                    True
+Q3_Upper_Middle         Q4_High                0.095852 -0.637115  0.866472            0.813319                    True
+
+====================================================================================================
+M15_ANATOMY | THRESHOLD 25 | HORIZON 3
+====================================================================================================
+Treatment context available: 286
+Control context available: 286
+Same-regime pairs: 159
+
+Sample: SAME_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant        6         5             0.753619       NaN       NaN                   False
+Lower_Wick_Dominant        8         7            -0.186589       NaN       NaN                   False
+           Balanced      145        27            -0.382021 -0.678807 -0.074353                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant                0.940208       NaN       NaN                 NaN                   False
+Upper_Wick_Dominant            Balanced                1.135641       NaN       NaN                 NaN                   False
+Lower_Wick_Dominant            Balanced                0.195432       NaN       NaN                 NaN                   False
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant       36        16             0.185321 -0.314052  0.809160                    True
+Lower_Wick_Dominant       54        21             0.054866 -0.258628  0.434908                    True
+           Balanced      196        28            -0.440226 -0.704763 -0.165881                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant                0.130455 -0.533870  0.861916            0.704430                    True
+Upper_Wick_Dominant            Balanced                0.625547  0.093164  1.289463            0.041696                    True
+Lower_Wick_Dominant            Balanced                0.495093  0.137099  0.902745            0.013299                    True
+
+====================================================================================================
+H1_ANATOMY | THRESHOLD 25 | HORIZON 3
+====================================================================================================
+Treatment context available: 277
+Control context available: 283
+Same-regime pairs: 162
+
+Sample: SAME_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant       14        10            -0.243370 -1.117249  0.523982                    True
+Lower_Wick_Dominant       23         9            -0.705404       NaN       NaN                   False
+           Balanced      125        29            -0.258840 -0.584415  0.088242                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant                0.462034       NaN       NaN                 NaN                   False
+Upper_Wick_Dominant            Balanced                0.015470 -0.914928  0.792437            0.969803                    True
+Lower_Wick_Dominant            Balanced               -0.446564       NaN       NaN                 NaN                   False
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant       51        17            -0.188628 -0.617953  0.225196                    True
+Lower_Wick_Dominant       66        20            -0.351941 -0.758839  0.181553                    True
+           Balanced      160        29            -0.267763 -0.564151  0.049969                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant                0.163313 -0.518092  0.724536            0.602940                    True
+Upper_Wick_Dominant            Balanced                0.079135 -0.427203  0.572205            0.759524                    True
+Lower_Wick_Dominant            Balanced               -0.084178 -0.607263  0.515808            0.776522                    True
+
+====================================================================================================
+MTF_AGREEMENT | THRESHOLD 25 | HORIZON 3
+====================================================================================================
+Treatment context available: 277
+Control context available: 283
+Same-regime pairs: 146
+
+Sample: SAME_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Aligned_Bullish       15        11            -0.764012 -1.760588  0.245590                    True
+Aligned_Bearish       22        12             0.273119 -0.585601  1.058817                    True
+          Mixed      109        28            -0.292393 -0.577959 -0.004465                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Aligned_Bullish Aligned_Bearish               -1.037131 -2.373952  0.414336            0.142486                    True
+Aligned_Bullish           Mixed               -0.471618 -1.496717  0.596140            0.365563                    True
+Aligned_Bearish           Mixed                0.565512 -0.336551  1.404933            0.197580                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Aligned_Bullish       59        20            -0.474492 -0.858528 -0.042290                    True
+Aligned_Bearish       44        17             0.245210 -0.377534  0.769082                    True
+          Mixed      174        29            -0.336118 -0.613233 -0.057743                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Aligned_Bullish Aligned_Bearish               -0.719702 -1.349682  0.047591            0.043596                    True
+Aligned_Bullish           Mixed               -0.138375 -0.623040  0.362944            0.568443                    True
+Aligned_Bearish           Mixed                0.581327 -0.075458  1.166130            0.067693                    True
+
+====================================================================================================
+THRESHOLD 25 | HORIZON 6
+====================================================================================================
+Focal valid matched pairs: 285
+
+====================================================================================================
+M15_DIRECTION | THRESHOLD 25 | HORIZON 6
+====================================================================================================
+Treatment context available: 285
+Control context available: 285
+Same-regime pairs: 181
+
+Sample: SAME_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish      108        29            -0.252603 -0.708288  0.166398                    True
+Bearish       73        25            -0.506087 -1.234783  0.183436                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish                0.253484 -0.488824   1.04973            0.526047                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish      154        29            -0.298351 -0.767690  0.145969                    True
+Bearish      131        27            -0.319135 -0.833662  0.155054                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish                0.020784 -0.439166  0.553375            0.937106                    True
+
+====================================================================================================
+H1_DIRECTION | THRESHOLD 25 | HORIZON 6
+====================================================================================================
+Treatment context available: 276
+Control context available: 282
+Same-regime pairs: 134
+
+Sample: SAME_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish       60        23            -0.454024 -1.504015  0.548443                    True
+Bearish       74        23            -0.061560 -0.408678  0.341681                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish               -0.392464 -1.482527  0.593597            0.458354                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish      140        28            -0.472118 -1.091148  0.120891                    True
+Bearish      136        26            -0.098810 -0.414502  0.219995                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish               -0.373309 -0.950553  0.173034            0.192781                    True
+
+====================================================================================================
+M15_VOLATILITY | THRESHOLD 25 | HORIZON 6
+====================================================================================================
+Treatment context available: 285
+Control context available: 285
+Same-regime pairs: 187
+
+Sample: SAME_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       59        15            -0.468818 -1.073588  0.014643                    True
+Q2_Lower_Middle       26        10             0.227015 -0.302599  1.119602                    True
+Q3_Upper_Middle       30        12            -1.178428 -2.131605 -0.001492                    True
+        Q4_High       72        22            -0.242331 -0.860935  0.213103                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.695834 -1.684181 -0.006232            0.104690                    True
+         Q1_Low Q3_Upper_Middle                0.709610 -0.371696  1.725193            0.198980                    True
+         Q1_Low         Q4_High               -0.226488 -0.899490  0.511360            0.529847                    True
+Q2_Lower_Middle Q3_Upper_Middle                1.405443  0.119537  2.812998            0.038996                    True
+Q2_Lower_Middle         Q4_High                0.469346 -0.186998  1.469776            0.242776                    True
+Q3_Upper_Middle         Q4_High               -0.936098 -2.070746  0.296415            0.130387                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       76        19            -0.591232 -1.272592  0.001643                    True
+Q2_Lower_Middle       53        16             0.096924 -0.600186  0.853966                    True
+Q3_Upper_Middle       56        18            -0.792777 -1.375790 -0.086441                    True
+        Q4_High      100        23            -0.035606 -0.690800  0.632659                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.688156 -1.555332  0.030724            0.085991                    True
+         Q1_Low Q3_Upper_Middle                0.201545 -0.541968  0.841435            0.572443                    True
+         Q1_Low         Q4_High               -0.555625 -1.429036  0.292248            0.206079                    True
+Q2_Lower_Middle Q3_Upper_Middle                0.889701 -0.018198  1.802240            0.055994                    True
+Q2_Lower_Middle         Q4_High                0.132530 -0.880155  1.111602            0.788821                    True
+Q3_Upper_Middle         Q4_High               -0.757170 -1.730192  0.275238            0.141486                    True
+
+====================================================================================================
+H1_VOLATILITY | THRESHOLD 25 | HORIZON 6
+====================================================================================================
+Treatment context available: 276
+Control context available: 282
+Same-regime pairs: 213
+
+Sample: SAME_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       74        15            -0.544894 -1.168758  0.110422                    True
+Q2_Lower_Middle       33        14            -0.076457 -0.846833  0.745884                    True
+Q3_Upper_Middle       34        12            -0.709486 -1.559252  0.218173                    True
+        Q4_High       72        16            -0.208798 -0.976839  0.604326                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.468437 -1.299485  0.231715            0.215578                    True
+         Q1_Low Q3_Upper_Middle                0.164591 -0.983057  1.254984            0.787421                    True
+         Q1_Low         Q4_High               -0.336097 -1.378730  0.625650            0.502150                    True
+Q2_Lower_Middle Q3_Upper_Middle                0.633029 -0.540261  1.793030            0.289271                    True
+Q2_Lower_Middle         Q4_High                0.132341 -1.028420  1.237293            0.812319                    True
+Q3_Upper_Middle         Q4_High               -0.500688 -1.730901  0.759032            0.446555                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       88        18            -0.429169 -1.069301  0.236595                    True
+Q2_Lower_Middle       51        18            -0.291493 -0.970729  0.402834                    True
+Q3_Upper_Middle       53        14            -0.499697 -1.081020  0.149738                    True
+        Q4_High       84        18            -0.004973 -0.695075  0.792919                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.137676 -0.929152  0.593115            0.709229                    True
+         Q1_Low Q3_Upper_Middle                0.070528 -0.713857  0.887538            0.858214                    True
+         Q1_Low         Q4_High               -0.424196 -1.459265  0.487177            0.387361                    True
+Q2_Lower_Middle Q3_Upper_Middle                0.208204 -0.545311  1.009193            0.593841                    True
+Q2_Lower_Middle         Q4_High               -0.286520 -1.279193  0.625375            0.553245                    True
+Q3_Upper_Middle         Q4_High               -0.494724 -1.593211  0.538678            0.359564                    True
+
+====================================================================================================
+M15_ANATOMY | THRESHOLD 25 | HORIZON 6
+====================================================================================================
+Treatment context available: 285
+Control context available: 285
+Same-regime pairs: 159
+
+Sample: SAME_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant        8         7             0.120283       NaN       NaN                   False
+Lower_Wick_Dominant        8         7            -0.822827       NaN       NaN                   False
+           Balanced      143        27            -0.394650  -0.91809  0.089084                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant                0.943110       NaN       NaN                 NaN                   False
+Upper_Wick_Dominant            Balanced                0.514933       NaN       NaN                 NaN                   False
+Lower_Wick_Dominant            Balanced               -0.428177       NaN       NaN                 NaN                   False
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant       35        16             0.445670 -0.250807  1.258978                    True
+Lower_Wick_Dominant       54        21            -0.514693 -0.961484 -0.042777                    True
+           Balanced      196        28            -0.385499 -0.897670  0.125937                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant                0.960363  0.160512  1.798802            0.024098                    True
+Upper_Wick_Dominant            Balanced                0.831169 -0.002240  1.751252            0.062194                    True
+Lower_Wick_Dominant            Balanced               -0.129194 -0.754131  0.490010            0.677832                    True
+
+====================================================================================================
+H1_ANATOMY | THRESHOLD 25 | HORIZON 6
+====================================================================================================
+Treatment context available: 276
+Control context available: 282
+Same-regime pairs: 142
+
+Sample: SAME_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant        7         6            -0.076791       NaN       NaN                   False
+Lower_Wick_Dominant       13         7            -0.254359       NaN       NaN                   False
+           Balanced      122        29            -0.586295 -1.092058 -0.053484                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant                0.177568       NaN       NaN                 NaN                   False
+Upper_Wick_Dominant            Balanced                0.509504       NaN       NaN                 NaN                   False
+Lower_Wick_Dominant            Balanced                0.331936       NaN       NaN                 NaN                   False
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant       51        17             0.612704 -0.212989  1.428170                    True
+Lower_Wick_Dominant       65        20            -0.584608 -1.373396  0.387037                    True
+           Balanced      160        29            -0.454894 -0.861971 -0.011334                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant                1.197312 -0.174318  2.455045            0.074193                    True
+Upper_Wick_Dominant            Balanced                1.067598  0.189073  1.941340            0.015798                    True
+Lower_Wick_Dominant            Balanced               -0.129713 -0.962182  0.878472            0.784522                    True
+
+====================================================================================================
+MTF_AGREEMENT | THRESHOLD 25 | HORIZON 6
+====================================================================================================
+Treatment context available: 276
+Control context available: 282
+Same-regime pairs: 139
+
+Sample: SAME_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Aligned_Bullish       15        11             0.505062 -0.480408  1.605642                    True
+Aligned_Bearish       18        12             0.305806 -0.344886  0.822397                    True
+          Mixed      106        28            -0.312655 -0.837392  0.171798                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Aligned_Bullish Aligned_Bearish                0.199256 -0.913587  1.505338            0.739826                    True
+Aligned_Bullish           Mixed                0.817717 -0.283932  2.080679            0.167783                    True
+Aligned_Bearish           Mixed                0.618461 -0.114428  1.262856            0.077592                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Aligned_Bullish       59        20            -0.328811 -0.934161  0.339327                    True
+Aligned_Bearish       44        17            -0.098928 -0.603874  0.414374                    True
+          Mixed      173        29            -0.322439 -0.752488  0.127083                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Aligned_Bullish Aligned_Bearish               -0.229883 -0.882806  0.490511            0.510949                    True
+Aligned_Bullish           Mixed               -0.006372 -0.504554  0.536253            0.980502                    True
+Aligned_Bearish           Mixed                0.223511 -0.450213  0.840748            0.504750                    True
+
+====================================================================================================
+THRESHOLD 35
+====================================================================================================
+Loaded matched rows: 136987
+
+====================================================================================================
+PREPARING MATCHED PAIRS | THRESHOLD 35
+====================================================================================================
+Original matched rows: 136987
+Focal valid matched rows: 795
+
+Treatment and control timestamp mappings: PASSED
+
+====================================================================================================
+THRESHOLD 35 | HORIZON 3
+====================================================================================================
+Focal valid matched pairs: 398
+
+====================================================================================================
+M15_DIRECTION | THRESHOLD 35 | HORIZON 3
+====================================================================================================
+Treatment context available: 398
+Control context available: 398
+Same-regime pairs: 258
+
+Sample: SAME_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish      146        29            -0.259697 -0.540783  0.026577                    True
+Bearish      112        28            -0.328363 -0.765933  0.052946                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish                0.068665 -0.436672  0.642558             0.80032                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish      209        29            -0.274867 -0.489050 -0.048940                    True
+Bearish      189        28            -0.199768 -0.523865  0.089945                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish               -0.075099 -0.436189  0.340355            0.709829                    True
+
+====================================================================================================
+H1_DIRECTION | THRESHOLD 35 | HORIZON 3
+====================================================================================================
+Treatment context available: 384
+Control context available: 392
+Same-regime pairs: 207
+
+Sample: SAME_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish       97        28            -0.296186 -0.651492  0.079348                    True
+Bearish      110        27            -0.114170 -0.420138  0.169205                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish               -0.182016 -0.621479  0.279954            0.435156                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish      197        29            -0.418783 -0.698738 -0.125365                    True
+Bearish      187        28            -0.082930 -0.264586  0.101644                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish               -0.335853 -0.636015 -0.024113            0.031897                    True
+
+====================================================================================================
+M15_VOLATILITY | THRESHOLD 35 | HORIZON 3
+====================================================================================================
+Treatment context available: 398
+Control context available: 398
+Same-regime pairs: 282
+
+Sample: SAME_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       77        18            -0.748539 -1.182909 -0.360567                    True
+Q2_Lower_Middle       39        16             0.147557 -0.246675  0.591068                    True
+Q3_Upper_Middle       52        17            -0.549358 -1.002601 -0.217679                    True
+        Q4_High      114        25            -0.084321 -0.412823  0.189218                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.896097 -1.581940 -0.263280            0.011599                    True
+         Q1_Low Q3_Upper_Middle               -0.199181 -0.707049  0.356063            0.432757                    True
+         Q1_Low         Q4_High               -0.664218 -1.176602 -0.149823            0.011099                    True
+Q2_Lower_Middle Q3_Upper_Middle                0.696915  0.215137  1.298806            0.016498                    True
+Q2_Lower_Middle         Q4_High                0.231878 -0.223979  0.797641            0.362764                    True
+Q3_Upper_Middle         Q4_High               -0.465037 -0.929739 -0.067419            0.036496                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       97        22            -0.653749 -1.034368 -0.301180                    True
+Q2_Lower_Middle       74        21             0.069288 -0.264193  0.387857                    True
+Q3_Upper_Middle       83        21            -0.360908 -0.642049 -0.044283                    True
+        Q4_High      144        25            -0.048346 -0.336480  0.224857                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.723037 -1.267392 -0.205787            0.007699                    True
+         Q1_Low Q3_Upper_Middle               -0.292841 -0.741599  0.121281            0.179982                    True
+         Q1_Low         Q4_High               -0.605403 -1.054337 -0.160578            0.007899                    True
+Q2_Lower_Middle Q3_Upper_Middle                0.430196  0.011891  0.820345            0.038196                    True
+Q2_Lower_Middle         Q4_High                0.117634 -0.303577  0.562662            0.599240                    True
+Q3_Upper_Middle         Q4_High               -0.312562 -0.643187  0.029758            0.066293                    True
+
+====================================================================================================
+H1_VOLATILITY | THRESHOLD 35 | HORIZON 3
+====================================================================================================
+Treatment context available: 384
+Control context available: 392
+Same-regime pairs: 319
+
+Sample: SAME_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       97        18            -0.555581 -0.875749 -0.194074                    True
+Q2_Lower_Middle       52        19            -0.109420 -0.443944  0.204644                    True
+Q3_Upper_Middle       57        17            -0.046739 -0.369683  0.333259                    True
+        Q4_High      113        20            -0.168514 -0.588950  0.243101                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.446161 -0.956347  0.072738            0.089191                    True
+         Q1_Low Q3_Upper_Middle               -0.508842 -1.013100 -0.008791            0.046995                    True
+         Q1_Low         Q4_High               -0.387067 -0.854830  0.082987            0.113189                    True
+Q2_Lower_Middle Q3_Upper_Middle               -0.062681 -0.546841  0.389214            0.794621                    True
+Q2_Lower_Middle         Q4_High                0.059094 -0.415533  0.560807            0.817518                    True
+Q3_Upper_Middle         Q4_High                0.121775 -0.471667  0.741573            0.705129                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low      116        20            -0.423474 -0.667558 -0.147342                    True
+Q2_Lower_Middle       75        21            -0.303938 -0.635871 -0.013339                    True
+Q3_Upper_Middle       75        18            -0.130413 -0.485486  0.247216                    True
+        Q4_High      118        20            -0.138209 -0.542102  0.248592                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.119536 -0.463792  0.283925            0.528647                    True
+         Q1_Low Q3_Upper_Middle               -0.293061 -0.738100  0.115841            0.169583                    True
+         Q1_Low         Q4_High               -0.285265 -0.714140  0.153281            0.196480                    True
+Q2_Lower_Middle Q3_Upper_Middle               -0.173525 -0.608622  0.254228            0.421358                    True
+Q2_Lower_Middle         Q4_High               -0.165729 -0.609936  0.288296            0.476352                    True
+Q3_Upper_Middle         Q4_High                0.007796 -0.563373  0.586771            0.977402                    True
+
+====================================================================================================
+M15_ANATOMY | THRESHOLD 35 | HORIZON 3
+====================================================================================================
+Treatment context available: 398
+Control context available: 398
+Same-regime pairs: 208
+
+Sample: SAME_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant        9         8            -0.172706       NaN       NaN                   False
+Lower_Wick_Dominant       12        10             0.018199 -0.826540  0.815329                    True
+           Balanced      187        28            -0.349297 -0.585446 -0.099890                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant               -0.190904       NaN       NaN                 NaN                   False
+Upper_Wick_Dominant            Balanced                0.176592       NaN       NaN                 NaN                   False
+Lower_Wick_Dominant            Balanced                0.367496 -0.514217  1.212744            0.378862                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant       51        21             0.075955 -0.306108  0.524405                    True
+Lower_Wick_Dominant       71        26             0.084844 -0.206342  0.396076                    True
+           Balanced      276        28            -0.380801 -0.613584 -0.151388                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant               -0.008889 -0.533605  0.573608            0.976702                    True
+Upper_Wick_Dominant            Balanced                0.456756  0.064803  0.913162            0.036596                    True
+Lower_Wick_Dominant            Balanced                0.465645  0.129626  0.821474            0.008999                    True
+
+====================================================================================================
+H1_ANATOMY | THRESHOLD 35 | HORIZON 3
+====================================================================================================
+Treatment context available: 384
+Control context available: 392
+Same-regime pairs: 223
+
+Sample: SAME_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant       18        13            -0.197503 -0.908931  0.451721                    True
+Lower_Wick_Dominant       33        13            -0.613319 -1.126725 -0.250391                    True
+           Balanced      172        29            -0.249715 -0.525180  0.009100                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant                0.415816 -0.397039  1.190443            0.290271                    True
+Upper_Wick_Dominant            Balanced                0.052212 -0.682099  0.707161            0.882612                    True
+Lower_Wick_Dominant            Balanced               -0.363604 -0.952935  0.130481            0.176082                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant       64        21            -0.154580 -0.511445  0.197280                    True
+Lower_Wick_Dominant       93        21            -0.437910 -0.810560 -0.035694                    True
+           Balanced      227        29            -0.208763 -0.446106  0.029466                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant                0.283330 -0.266653  0.814451            0.307169                    True
+Upper_Wick_Dominant            Balanced                0.054183 -0.337763  0.412226            0.780422                    True
+Lower_Wick_Dominant            Balanced               -0.229147 -0.655886  0.224323            0.318568                    True
+
+====================================================================================================
+MTF_AGREEMENT | THRESHOLD 35 | HORIZON 3
+====================================================================================================
+Treatment context available: 384
+Control context available: 392
+Same-regime pairs: 196
+
+Sample: SAME_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Aligned_Bullish       22        16            -0.267062 -0.769984  0.342034                    True
+Aligned_Bearish       25        14            -0.065594 -0.840751  0.787137                    True
+          Mixed      149        29            -0.179518 -0.420262  0.063586                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Aligned_Bullish Aligned_Bearish               -0.201469 -1.116581  0.757199            0.662634                    True
+Aligned_Bullish           Mixed               -0.087544 -0.627831  0.553159            0.773123                    True
+Aligned_Bearish           Mixed                0.113924 -0.733400  1.009925            0.794521                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Aligned_Bullish       82        23            -0.356200 -0.649999 -0.039173                    True
+Aligned_Bearish       55        23             0.103894 -0.390472  0.503594                    True
+          Mixed      247        29            -0.301675 -0.544477 -0.067436                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Aligned_Bullish Aligned_Bearish               -0.460094 -0.925430  0.140060            0.085891                    True
+Aligned_Bullish           Mixed               -0.054524 -0.397096  0.303625            0.759124                    True
+Aligned_Bearish           Mixed                0.405569 -0.130222  0.849248            0.100890                    True
+
+====================================================================================================
+THRESHOLD 35 | HORIZON 6
+====================================================================================================
+Focal valid matched pairs: 397
+
+====================================================================================================
+M15_DIRECTION | THRESHOLD 35 | HORIZON 6
+====================================================================================================
+Treatment context available: 397
+Control context available: 397
+Same-regime pairs: 253
+
+Sample: SAME_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish      149        29            -0.388260 -0.873755  0.075356                    True
+Bearish      104        28            -0.391977 -0.931247  0.145499                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish                0.003717 -0.619936   0.62003            0.990701                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish      209        29            -0.374542 -0.744670 -0.013367                    True
+Bearish      188        28            -0.265383 -0.727938  0.160404                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish                -0.10916 -0.578355  0.355572            0.655634                    True
+
+====================================================================================================
+H1_DIRECTION | THRESHOLD 35 | HORIZON 6
+====================================================================================================
+Treatment context available: 383
+Control context available: 393
+Same-regime pairs: 185
+
+Sample: SAME_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish       87        28            -0.300181 -1.093540  0.452875                    True
+Bearish       98        26            -0.073683 -0.438013  0.275290                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish               -0.226499 -1.016836  0.507953            0.553345                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+ regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Bullish      196        29            -0.465419 -0.917100 -0.051981                    True
+Bearish      187        28            -0.184397 -0.454818  0.075702                    True
+
+Direct regime heterogeneity:
+regime_a regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+ Bullish  Bearish               -0.281022 -0.641499  0.065864            0.118088                    True
+
+====================================================================================================
+M15_VOLATILITY | THRESHOLD 35 | HORIZON 6
+====================================================================================================
+Treatment context available: 397
+Control context available: 397
+Same-regime pairs: 256
+
+Sample: SAME_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       75        17            -0.880794 -1.783114 -0.132483                    True
+Q2_Lower_Middle       32        14             0.145248 -0.305753  0.757897                    True
+Q3_Upper_Middle       42        14            -0.831831 -1.546150 -0.246730                    True
+        Q4_High      107        24            -0.049457 -0.509643  0.409342                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -1.026042 -2.211781 -0.101581            0.057494                    True
+         Q1_Low Q3_Upper_Middle               -0.048963 -0.991601  0.757528            0.909609                    True
+         Q1_Low         Q4_High               -0.831337 -1.854788  0.060251            0.090991                    True
+Q2_Lower_Middle Q3_Upper_Middle                0.977079  0.255076  1.997396            0.032797                    True
+Q2_Lower_Middle         Q4_High                0.194704 -0.479608  0.989775            0.595640                    True
+Q3_Upper_Middle         Q4_High               -0.782375 -1.687144  0.004933            0.069993                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       96        22            -0.835661 -1.613443 -0.151470                    True
+Q2_Lower_Middle       74        21             0.042954 -0.453372  0.534050                    True
+Q3_Upper_Middle       83        21            -0.447760 -0.971123  0.130714                    True
+        Q4_High      144        25            -0.096960 -0.600332  0.407691                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.878615 -1.734951 -0.122378            0.031897                    True
+         Q1_Low Q3_Upper_Middle               -0.387901 -1.256809  0.329506            0.325967                    True
+         Q1_Low         Q4_High               -0.738701 -1.654542  0.081680            0.096590                    True
+Q2_Lower_Middle Q3_Upper_Middle                0.490714 -0.261832  1.196789            0.173883                    True
+Q2_Lower_Middle         Q4_High                0.139914 -0.578603  0.839799            0.698330                    True
+Q3_Upper_Middle         Q4_High               -0.350800 -1.092064  0.440701            0.364464                    True
+
+====================================================================================================
+H1_VOLATILITY | THRESHOLD 35 | HORIZON 6
+====================================================================================================
+Treatment context available: 383
+Control context available: 393
+Same-regime pairs: 301
+
+Sample: SAME_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low       95        17            -0.791063 -1.393099 -0.233349                    True
+Q2_Lower_Middle       49        19            -0.204393 -0.845639  0.358069                    True
+Q3_Upper_Middle       50        16             0.027707 -0.318539  0.466249                    True
+        Q4_High      107        20            -0.206613 -0.718960  0.357392                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.586670 -1.361381  0.155415            0.122188                    True
+         Q1_Low Q3_Upper_Middle               -0.818770 -1.567628 -0.143471            0.024298                    True
+         Q1_Low         Q4_High               -0.584449 -1.427339  0.179444            0.156384                    True
+Q2_Lower_Middle Q3_Upper_Middle               -0.232100 -1.000606  0.390593            0.490051                    True
+Q2_Lower_Middle         Q4_High                0.002220 -0.800524  0.754070            0.996900                    True
+Q3_Upper_Middle         Q4_High                0.234321 -0.515427  1.003008            0.550045                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+         Q1_Low      115        20            -0.558651 -1.132703 -0.023103                    True
+Q2_Lower_Middle       75        21            -0.366666 -0.912218  0.199997                    True
+Q3_Upper_Middle       75        18            -0.104122 -0.550479  0.323094                    True
+        Q4_High      118        20            -0.221614 -0.716636  0.310042                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+         Q1_Low Q2_Lower_Middle               -0.191985 -0.801578  0.420773            0.539646                    True
+         Q1_Low Q3_Upper_Middle               -0.454529 -1.060827  0.059829            0.106689                    True
+         Q1_Low         Q4_High               -0.337037 -1.127820  0.411236            0.386861                    True
+Q2_Lower_Middle Q3_Upper_Middle               -0.262544 -0.766072  0.242182            0.304670                    True
+Q2_Lower_Middle         Q4_High               -0.145052 -0.853632  0.579490            0.701530                    True
+Q3_Upper_Middle         Q4_High                0.117492 -0.588976  0.819461            0.747925                    True
+
+====================================================================================================
+M15_ANATOMY | THRESHOLD 35 | HORIZON 6
+====================================================================================================
+Treatment context available: 397
+Control context available: 397
+Same-regime pairs: 214
+
+Sample: SAME_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant       11        10            -0.185144 -1.605035  1.597348                    True
+Lower_Wick_Dominant       15        11            -0.599774 -2.018363  0.616178                    True
+           Balanced      188        28            -0.455113 -0.911433 -0.017589                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant                0.414630 -1.511430  2.699341            0.697330                    True
+Upper_Wick_Dominant            Balanced                0.269969 -1.172319  2.065240            0.743926                    True
+Lower_Wick_Dominant            Balanced               -0.144661 -1.633488  1.169471            0.827517                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant       50        21             0.172620 -0.454246  0.849299                    True
+Lower_Wick_Dominant       71        26            -0.293720 -0.682793  0.111845                    True
+           Balanced      276        28            -0.420102 -0.868811  0.013574                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant                0.466340 -0.377809  1.307623            0.277372                    True
+Upper_Wick_Dominant            Balanced                0.592722 -0.151155  1.426439            0.137486                    True
+Lower_Wick_Dominant            Balanced                0.126382 -0.421555  0.700207            0.648835                    True
+
+====================================================================================================
+H1_ANATOMY | THRESHOLD 35 | HORIZON 6
+====================================================================================================
+Treatment context available: 383
+Control context available: 393
+Same-regime pairs: 197
+
+Sample: SAME_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant        9         8            -0.013915       NaN       NaN                   False
+Lower_Wick_Dominant       21        10             0.009760 -0.353540  0.315087                    True
+           Balanced      167        29            -0.471436 -0.796531 -0.128687                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant               -0.023674       NaN       NaN                 NaN                   False
+Upper_Wick_Dominant            Balanced                0.457521       NaN       NaN                 NaN                   False
+Lower_Wick_Dominant            Balanced                0.481195 -0.056062  0.913645            0.051695                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+             regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Upper_Wick_Dominant       64        21             0.404814 -0.310457  1.104167                    True
+Lower_Wick_Dominant       92        21            -0.672328 -1.378596  0.090688                    True
+           Balanced      227        29            -0.395410 -0.740355 -0.040863                    True
+
+Direct regime heterogeneity:
+           regime_a            regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Upper_Wick_Dominant Lower_Wick_Dominant                1.077142 -0.037701  2.223699            0.063194                    True
+Upper_Wick_Dominant            Balanced                0.800224  0.135985  1.461360            0.014899                    True
+Lower_Wick_Dominant            Balanced               -0.276918 -1.082587  0.572665            0.511149                    True
+
+====================================================================================================
+MTF_AGREEMENT | THRESHOLD 35 | HORIZON 6
+====================================================================================================
+Treatment context available: 383
+Control context available: 393
+Same-regime pairs: 188
+
+Sample: SAME_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Aligned_Bullish       21        14             0.107624 -0.859516  1.154405                    True
+Aligned_Bearish       21        14            -0.050862 -1.080438  0.929220                    True
+          Mixed      146        29            -0.160960 -0.606990  0.259986                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Aligned_Bullish Aligned_Bearish                0.158486 -1.130528  1.409099            0.805719                    True
+Aligned_Bullish           Mixed                0.268584 -0.739220  1.321765            0.601740                    True
+Aligned_Bearish           Mixed                0.110098 -1.058493  1.178973            0.850015                    True
+
+Sample: ALL_PAIRS_BY_TREATMENT_REGIME
+         regime  n_pairs  n_blocks  mean_difference_atr  ci_lower  ci_upper  eligible_for_inference
+Aligned_Bullish       82        23            -0.456887 -0.951721  0.026531                    True
+Aligned_Bearish       55        23            -0.032135 -0.532899  0.406228                    True
+          Mixed      246        29            -0.351513 -0.722677  0.000109                    True
+
+Direct regime heterogeneity:
+       regime_a        regime_b  contrast_a_minus_b_atr  ci_lower  ci_upper  p_value_unadjusted  eligible_for_inference
+Aligned_Bullish Aligned_Bearish               -0.424753 -1.034969  0.238905            0.183682                    True
+Aligned_Bullish           Mixed               -0.105375 -0.576025  0.351482            0.652335                    True
+Aligned_Bearish           Mixed                0.319378 -0.243450  0.841317            0.248675                    True
+
+====================================================================================================
+HOLM MULTIPLE-TESTING CORRECTION
+====================================================================================================
+
+====================================================================================================
+FINAL VALIDATION
+====================================================================================================
+estimates_file_exists: PASS
+heterogeneity_file_exists: PASS
+diagnostics_file_exists: PASS
+all_thresholds_present: PASS
+all_horizons_present: PASS
+all_dimensions_present: PASS
+all_sample_types_present: PASS
+no_unrecognized_regimes: PASS
+no_nonfinite_observed_means: PASS
+holm_values_in_valid_range: PASS
+all_timestamp_mappings_passed: PASS
+diagnostics_cover_all_dimensions: PASS
+diagnostics_are_horizon_specific: PASS
+primary_threshold_present: PASS
+primary_horizon_present: PASS
+bootstrap_repetitions_correct: PASS
+minimum_pair_threshold_unchanged: PASS
+minimum_block_threshold_unchanged: PASS
+completed_time_features_present: PASS
+future_completion_check_enabled: PASS
+pre_interaction_m5_direction_used: PASS
+no_unavailable_regimes_in_estimates: PASS
+direct_regime_comparisons_present: PASS
+
+====================================================================================================
+ATLAS V21.3.7 COMPLETE
+====================================================================================================
+Estimates: data\processed\v21\v21_3\higher_timeframe_context\results\v21_3_7_higher_timeframe_estimates.csv
+Heterogeneity: data\processed\v21\v21_3\higher_timeframe_context\results\v21_3_7_higher_timeframe_heterogeneity.csv
+Diagnostics: data\processed\v21\v21_3\higher_timeframe_context\audits\v21_3_7_input_diagnostics.csv
+Manifest: data\processed\v21\v21_3\higher_timeframe_context\manifests\v21_3_7_manifest.json
+Estimates rows: 168
+Heterogeneity rows: 184
+Diagnostics rows: 28
+Eligible regime estimates: 159
+Eligible heterogeneity tests: 169
+Validation: ALL PASSED
+((atlas_env) )
