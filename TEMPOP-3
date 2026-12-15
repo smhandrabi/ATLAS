@@ -1,0 +1,489 @@
+smha1@191381-pc MINGW64 /d/ATLAS
+$
+$ python - <<'PY'
+import pandas as pd
+
+path = "data/processed/zone_history.csv"
+
+columns = [
+    "index",
+    "zone_id",
+    "status",
+    "created_index",
+    "last_event_index",
+    "lower",
+    "upper",
+    "middle",
+    "touches",
+    "event_count",
+    "breakout_monitor_status",
+    "retest_status",
+    "breakout_confirmation_index",
+    "retest_confirmation_index",
+    "zone_age_bars",
+    "bars_since_last_event",
+]
+
+print("=" * 110)
+print("ATLAS V21.4.1 — ZONE LIFECYCLE TRANSITION AUDIT")
+print("=" * 110)
+
+# Inspect the two previously observed zones.
+for zone_id in [4, 5]:
+
+    df = pd.read_csv(
+        path,
+        usecols=columns
+    )
+
+    df = df[df["zone_id"] == zone_id].copy()
+    df = df.sort_values("index")
+
+    print("\n" + "=" * 100)
+    print("ZONE:", zone_id)
+    print("TOTAL RECORDS:", len(df))
+
+    print("\nCOMPLETE LIFECYCLE:")
+    print(df.to_string(index=False))
+
+    print("\nSTATUS TRANSITIONS:")
+
+    previous = None
+
+    for _, row in df.iterrows():
+        current = row["status"]
+
+        if current != previous:
+            print(
+                f"Index {row['index']}: "
+                f"{previous} -> {current}"
+            )
+
+        previous = current
+
+    print("\nPROPERTY CHANGE COUNTS:")
+
+    properties = [
+        "lower",
+        "upper",
+        "middle",
+        "touches",
+        "event_count",
+        "last_event_index",
+        "breakout_monitor_status",
+        "retest_status",
+        "breakout_confirmation_index",
+        "retest_confirmation_index",
+    ]
+
+    for column in properties:
+        print(
+            f"{column}: "
+            f"{df[column].nunique(dropna=False)} "
+            "distinct values"
+        )
+
+print("\n" + "=" * 110)
+print("AUDIT COMPLETE")
+print("=" * 110)
+PY
+==============================================================================================================
+ATLAS V21.4.1 — ZONE LIFECYCLE TRANSITION AUDIT
+==============================================================================================================
+
+====================================================================================================
+ZONE: 4
+TOTAL RECORDS: 105
+
+COMPLETE LIFECYCLE:
+ index  zone_id status  created_index  last_event_index   lower   upper  middle  touches  event_count breakout_monitor_status      retest_status  breakout_confirmation_index  retest_confirmation_index  zone_age_bars  bars_since_last_event
+    34        4 active             34                34 2634.35 2634.35 2634.35        1            1                     NaN                NaN                          NaN                        NaN
+    0                      0
+    35        4 active             34                34 2634.35 2634.35 2634.35        1            1                     NaN                NaN                          NaN                        NaN
+    1                      1
+    36        4 active             34                34 2634.35 2634.35 2634.35        1            1                     NaN                NaN                          NaN                        NaN
+    2                      2
+    37        4 active             34                34 2634.35 2634.35 2634.35        1            1                     NaN                NaN                          NaN                        NaN
+    3                      3
+    38        4 active             34                34 2634.35 2634.35 2634.35        1            1                     NaN                NaN                          NaN                        NaN
+    4                      4
+    39        4 active             34                39 2634.35 2634.71 2634.53        2            2                     NaN                NaN                          NaN                        NaN
+    5                      0
+    40        4 active             34                39 2634.35 2634.71 2634.53        2            2                     NaN                NaN                          NaN                        NaN
+    6                      1
+    41        4 active             34                39 2634.35 2634.71 2634.53        2            2                     NaN                NaN                          NaN                        NaN
+    7                      2
+    42        4 broken             34                39 2634.35 2634.71 2634.53        2            2              Monitoring Waiting for Retest                         41.0                       41.0
+    8                      3
+    43        4 broken             34                39 2634.35 2634.71 2634.53        2            2              Monitoring    Retest Detected                         41.0                       41.0
+    9                      4
+    44        4 broken             34                39 2634.35 2634.71 2634.53        2            2              Monitoring    Retest Rejected                         41.0                       41.0
+   10                      5
+    45        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   11                      6
+    46        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   12                      7
+    47        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   13                      8
+    48        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   14                      9
+    49        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   15                     10
+    50        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   16                     11
+    51        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   17                     12
+    52        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   18                     13
+    53        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   19                     14
+    54        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   20                     15
+    55        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   21                     16
+    56        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   22                     17
+    57        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   23                     18
+    58        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   24                     19
+    59        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   25                     20
+    60        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   26                     21
+    61        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   27                     22
+    62        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   28                     23
+    63        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   29                     24
+    64        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   30                     25
+    65        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   31                     26
+    66        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   32                     27
+    67        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   33                     28
+    68        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   34                     29
+    69        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   35                     30
+    70        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   36                     31
+    71        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   37                     32
+    72        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   38                     33
+    73        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   39                     34
+    74        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   40                     35
+    75        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   41                     36
+    76        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   42                     37
+    77        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   43                     38
+    78        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   44                     39
+    79        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   45                     40
+    80        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   46                     41
+    81        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   47                     42
+    82        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   48                     43
+    83        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   49                     44
+    84        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   50                     45
+    85        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   51                     46
+    86        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   52                     47
+    87        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   53                     48
+    88        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   54                     49
+    89        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   55                     50
+    90        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   56                     51
+    91        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   57                     52
+    92        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   58                     53
+    93        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   59                     54
+    94        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   60                     55
+    95        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   61                     56
+    96        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   62                     57
+    97        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   63                     58
+    98        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   64                     59
+    99        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   65                     60
+   100        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   66                     61
+   101        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   67                     62
+   102        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   68                     63
+   103        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   69                     64
+   104        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   70                     65
+   105        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   71                     66
+   106        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   72                     67
+   107        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   73                     68
+   108        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   74                     69
+   109        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   75                     70
+   110        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   76                     71
+   111        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   77                     72
+   112        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   78                     73
+   113        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   79                     74
+   114        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   80                     75
+   115        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   81                     76
+   116        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   82                     77
+   117        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   83                     78
+   118        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   84                     79
+   119        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   85                     80
+   120        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   86                     81
+   121        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   87                     82
+   122        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   88                     83
+   123        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   89                     84
+   124        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   90                     85
+   125        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   91                     86
+   126        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   92                     87
+   127        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   93                     88
+   128        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   94                     89
+   129        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   95                     90
+   130        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   96                     91
+   131        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   97                     92
+   132        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   98                     93
+   133        4 broken             34                39 2634.35 2634.71 2634.53        2            2                 Holding    Retest Rejected                         41.0                       41.0
+   99                     94
+   134        4 broken             34                39 2634.71 2634.71 2634.71        1            1                 Holding    Retest Rejected                         41.0                       41.0
+  100                     95
+   135        4 broken             34                39 2634.71 2634.71 2634.71        1            1                 Holding    Retest Rejected                         41.0                       41.0
+  101                     96
+   136        4 broken             34                39 2634.71 2634.71 2634.71        1            1                 Holding    Retest Rejected                         41.0                       41.0
+  102                     97
+   137        4 broken             34                39 2634.71 2634.71 2634.71        1            1                 Holding    Retest Rejected                         41.0                       41.0
+  103                     98
+   138        4 broken             34                39 2634.71 2634.71 2634.71        1            1                 Holding    Retest Rejected                         41.0                       41.0
+  104                     99
+
+STATUS TRANSITIONS:
+Index 34: None -> active
+Index 42: active -> broken
+
+PROPERTY CHANGE COUNTS:
+lower: 2 distinct values
+upper: 2 distinct values
+middle: 3 distinct values
+touches: 2 distinct values
+event_count: 2 distinct values
+last_event_index: 2 distinct values
+breakout_monitor_status: 3 distinct values
+retest_status: 4 distinct values
+breakout_confirmation_index: 2 distinct values
+retest_confirmation_index: 2 distinct values
+
+====================================================================================================
+ZONE: 5
+TOTAL RECORDS: 127
+
+COMPLETE LIFECYCLE:
+ index  zone_id status  created_index  last_event_index   lower   upper   middle  touches  event_count breakout_monitor_status retest_status  breakout_confirmation_index  retest_confirmation_index  zone_age_bars  bars_since_last_event
+    37        5 active             37                37 2631.62 2631.62 2631.620        1            1                     NaN           NaN                          NaN                        NaN
+0                      0
+    38        5 active             37                37 2631.62 2631.62 2631.620        1            1                     NaN           NaN                          NaN                        NaN
+1                      1
+    39        5 active             37                37 2631.62 2631.62 2631.620        1            1                     NaN           NaN                          NaN                        NaN
+2                      2
+    40        5 active             37                37 2631.62 2631.62 2631.620        1            1                     NaN           NaN                          NaN                        NaN
+3                      3
+    41        5 active             37                37 2631.62 2631.62 2631.620        1            1                     NaN           NaN                          NaN                        NaN
+4                      4
+    42        5 active             37                37 2631.62 2631.62 2631.620        1            1                     NaN           NaN                          NaN                        NaN
+5                      5
+    43        5 active             37                37 2631.62 2631.62 2631.620        1            1                     NaN           NaN                          NaN                        NaN
+6                      6
+    44        5 active             37                37 2631.62 2631.62 2631.620        1            1                     NaN           NaN                          NaN                        NaN
+7                      7
+    45        5 active             37                37 2631.62 2631.62 2631.620        1            1                     NaN           NaN                          NaN                        NaN
+8                      8
+    46        5 active             37                37 2631.62 2631.62 2631.620        1            1                     NaN           NaN                          NaN                        NaN
+9                      9
+    47        5 active             37                37 2631.62 2631.62 2631.620        1            1                     NaN           NaN                          NaN                        NaN             10                     10
+    48        5 active             37                48 2631.62 2632.31 2631.965        2            2                     NaN           NaN                          NaN                        NaN             11                      0
+    49        5 active             37                48 2631.62 2632.31 2631.965        2            2                     NaN           NaN                          NaN                        NaN             12                      1
+    50        5 active             37                48 2631.62 2632.31 2631.965        2            2                     NaN           NaN                          NaN                        NaN             13                      2
+    51        5 active             37                48 2631.62 2632.31 2631.965        2            2                     NaN           NaN                          NaN                        NaN             14                      3
+    52        5 active             37                48 2631.62 2632.31 2631.965        2            2                     NaN           NaN                          NaN                        NaN             15                      4
+    53        5 active             37                48 2631.62 2632.31 2631.965        2            2                     NaN           NaN                          NaN                        NaN             16                      5
+    54        5 active             37                48 2631.62 2632.31 2631.965        2            2                     NaN           NaN                          NaN                        NaN             17                      6
+    55        5 active             37                48 2631.62 2632.31 2631.965        2            2                     NaN           NaN                          NaN                        NaN             18                      7
+    56        5 active             37                48 2631.62 2632.31 2631.965        2            2                     NaN           NaN                          NaN                        NaN             19                      8
+    57        5 active             37                48 2631.62 2632.31 2631.965        2            2                     NaN           NaN                          NaN                        NaN             20                      9
+    58        5 active             37                48 2631.62 2632.31 2631.965        2            2                     NaN           NaN                          NaN                        NaN             21                     10
+    59        5 active             37                59 2631.62 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN             22                      0
+    60        5 active             37                59 2631.62 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN             23                      1
+    61        5 active             37                59 2631.62 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN             24                      2
+    62        5 active             37                59 2631.62 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN             25                      3
+    63        5 active             37                59 2631.62 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN             26                      4
+    64        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             27                      0
+    65        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             28                      1
+    66        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             29                      2
+    67        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             30                      3
+    68        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             31                      4
+    69        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             32                      5
+    70        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             33                      6
+    71        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             34                      7
+    72        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             35                      8
+    73        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             36                      9
+    74        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             37                     10
+    75        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             38                     11
+    76        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             39                     12
+    77        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             40                     13
+    78        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             41                     14
+    79        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             42                     15
+    80        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             43                     16
+    81        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             44                     17
+    82        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             45                     18
+    83        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             46                     19
+    84        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             47                     20
+    85        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             48                     21
+    86        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             49                     22
+    87        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             50                     23
+    88        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             51                     24
+    89        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             52                     25
+    90        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             53                     26
+    91        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             54                     27
+    92        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             55                     28
+    93        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             56                     29
+    94        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             57                     30
+    95        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             58                     31
+    96        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             59                     32
+    97        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             60                     33
+    98        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             61                     34
+    99        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             62                     35
+   100        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             63                     36
+   101        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             64                     37
+   102        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             65                     38
+   103        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             66                     39
+   104        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             67                     40
+   105        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             68                     41
+   106        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             69                     42
+   107        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             70                     43
+   108        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             71                     44
+   109        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             72                     45
+   110        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             73                     46
+   111        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             74                     47
+   112        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             75                     48
+   113        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             76                     49
+   114        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             77                     50
+   115        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             78                     51
+   116        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             79                     52
+   117        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             80                     53
+   118        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             81                     54
+   119        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             82                     55
+   120        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             83                     56
+   121        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             84                     57
+   122        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             85                     58
+   123        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             86                     59
+   124        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             87                     60
+   125        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             88                     61
+   126        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             89                     62
+   127        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             90                     63
+   128        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             91                     64
+   129        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             92                     65
+   130        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             93                     66
+   131        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             94                     67
+   132        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             95                     68
+   133        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             96                     69
+   134        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             97                     70
+   135        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             98                     71
+   136        5 active             37                64 2631.62 2632.31 2632.205        4            4                     NaN           NaN                          NaN                        NaN             99                     72
+   137        5 active             37                64 2632.11 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN            100                     73
+   138        5 active             37                64 2632.11 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN            101                     74
+   139        5 active             37                64 2632.11 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN            102                     75
+   140        5 active             37                64 2632.11 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN            103                     76
+   141        5 active             37                64 2632.11 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN            104                     77
+   142        5 active             37                64 2632.11 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN            105                     78
+   143        5 active             37                64 2632.11 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN            106                     79
+   144        5 active             37                64 2632.11 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN            107                     80
+   145        5 active             37                64 2632.11 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN            108                     81
+   146        5 active             37                64 2632.11 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN            109                     82
+   147        5 active             37                64 2632.11 2632.31 2632.300        3            3                     NaN           NaN                          NaN                        NaN            110                     83
+   148        5 active             37                64 2632.11 2632.30 2632.205        2            2                     NaN           NaN                          NaN                        NaN            111                     84
+   149        5 active             37                64 2632.11 2632.30 2632.205        2            2                     NaN           NaN                          NaN                        NaN            112                     85
+   150        5 active             37                64 2632.11 2632.30 2632.205        2            2                     NaN           NaN                          NaN                        NaN            113                     86
+   151        5 active             37                64 2632.11 2632.30 2632.205        2            2                     NaN           NaN                          NaN                        NaN            114                     87
+   152        5 active             37                64 2632.11 2632.30 2632.205        2            2                     NaN           NaN                          NaN                        NaN            115                     88
+   153        5 active             37                64 2632.11 2632.30 2632.205        2            2                     NaN           NaN                          NaN                        NaN            116                     89
+   154        5 active             37                64 2632.11 2632.30 2632.205        2            2                     NaN           NaN                          NaN                        NaN            117                     90
+   155        5 active             37                64 2632.11 2632.30 2632.205        2            2                     NaN           NaN                          NaN                        NaN            118                     91
+   156        5 active             37                64 2632.11 2632.30 2632.205        2            2                     NaN           NaN                          NaN                        NaN            119                     92
+   157        5 active             37                64 2632.11 2632.30 2632.205        2            2                     NaN           NaN                          NaN                        NaN            120                     93
+   158        5 active             37                64 2632.11 2632.30 2632.205        2            2                     NaN           NaN                          NaN                        NaN            121                     94
+   159        5 active             37                64 2632.11 2632.11 2632.110        1            1                     NaN           NaN                          NaN                        NaN            122                     95
+   160        5 active             37                64 2632.11 2632.11 2632.110        1            1                     NaN           NaN                          NaN                        NaN            123                     96
+   161        5 active             37                64 2632.11 2632.11 2632.110        1            1                     NaN           NaN                          NaN                        NaN            124                     97
+   162        5 active             37                64 2632.11 2632.11 2632.110        1            1                     NaN           NaN                          NaN                        NaN            125                     98
+   163        5 active             37                64 2632.11 2632.11 2632.110        1            1                     NaN           NaN                          NaN                        NaN            126                     99
+
+STATUS TRANSITIONS:
+Index 37: None -> active
+
+PROPERTY CHANGE COUNTS:
+lower: 2 distinct values
+upper: 4 distinct values
+middle: 5 distinct values
+touches: 4 distinct values
+event_count: 4 distinct values
+last_event_index: 4 distinct values
+breakout_monitor_status: 1 distinct values
+retest_status: 1 distinct values
+breakout_confirmation_index: 1 distinct values
+retest_confirmation_index: 1 distinct values
+
+==============================================================================================================
+AUDIT COMPLETE
+==============================================================================================================
+((atlas_env) )
