@@ -1,0 +1,163 @@
+# 1. Research objective
+
+Determine whether the relationship between price-region interactions and subsequent market behaviour changes according to the market conditions preceding the interaction.
+
+Our central question:
+
+**Does the market context determine how price behaves when approaching a support/resistance region?**
+
+V21.2 identified a preliminary association between approaching a region from below and weaker subsequent upward returns. V21.3 investigates the conditions under which this association strengthens, weakens, or disappears.
+
+# 2. Primary hypothesis
+
+H1: The relationship between region interactions and subsequent price behaviour is conditional on the preceding market environment.
+
+We will investigate five contextual dimensions.
+
+### A. Volatility
+- Low volatility
+- Below-median volatility
+- Above-median volatility
+- High volatility
+
+Primary variable: ATR14, measured using information available before the interaction.
+
+### B. Previous price direction
+- Strongly bullish movement
+- Moderately bullish movement
+- Neutral movement
+- Moderately bearish movement
+- Strongly bearish movement
+
+Primary variables: preceding 2-, 3-, and 5-candle returns, normalized by ATR.
+
+### C. Candlestick anatomy
+- Body-to-range ratio
+- Upper-wick ratio
+- Lower-wick ratio
+- Candle direction
+- Previous candle range relative to ATR
+- Consecutive directional candle sequences
+
+Source: V21.1 candlestick features.
+
+### D. Tick volume
+- Low relative activity
+- Normal activity
+- Elevated activity
+- Extremely elevated activity
+
+Primary variable: tick volume relative to its historical baseline.
+
+Real volume is excluded because the source data contains zero values.
+
+### E. Trading session
+- Asian session
+- London session
+- New York session
+- Session overlap
+
+Session boundaries will be explicitly defined in UTC. Daylight-saving changes will be handled rather than assuming fixed year-round local session times.
+
+# 3. Higher-timeframe context
+
+We will investigate whether H1 and M15 market conditions influence M5 region interactions.
+
+Candidate variables:
+- Higher-timeframe direction.
+- Higher-timeframe candle anatomy.
+- Distance from higher-timeframe swing highs and lows.
+- Higher-timeframe volatility.
+- Agreement or disagreement between H1, M15, and M5 direction.
+
+Only completed higher-timeframe candles may be used.
+
+# 4. Primary event
+
+Our initial focal event remains:
+
+APPROACH_050 / FROM_BELOW
+
+We retain:
+- 0.35 ATR as the primary region threshold.
+- 0.25 ATR as sensitivity analysis.
+- 3 M5 candles as the primary outcome horizon.
+- 6 M5 candles as a secondary horizon.
+
+Other event categories will be treated as secondary exploratory analyses.
+
+# 5. Outcomes
+
+Primary:
+- Matched difference in forward return normalized by ATR.
+
+Secondary:
+- Median forward return.
+- Probability of positive forward return.
+- Maximum favourable excursion.
+- Maximum adverse excursion.
+- Direction-adjusted forward return.
+
+These remain analytical outcomes, not trading profitability measures.
+
+# 6. Methodology
+
+1. Calculate contextual variables using information available before the interaction.
+2. Define volatility, directional, volume, and session regimes.
+3. Measure event outcomes within each regime.
+4. Compare treatment observations with appropriately matched controls.
+5. Examine whether the treatment-control difference changes across regimes.
+6. Report sample sizes and covariate balance.
+7. Use block-based uncertainty estimates.
+8. Correct for multiple comparisons.
+9. Examine sensitivity to region thresholds and matching restrictions.
+
+We will test differences between regimes directly rather than assuming that a significant result in one regime and an insignificant result in another establishes a genuine difference.
+
+# 7. Leakage prevention
+
+- No future candle information in contextual features.
+- No incomplete higher-timeframe candles.
+- No current interaction-candle anatomy used as a pre-event predictor.
+- No normalization using future observations.
+- No crossing market-session gaps when constructing consecutive-candle features.
+- Preserve original OHLC data.
+- Record all exclusions and transformations.
+
+# 8. Interpretation criteria
+
+A contextual relationship becomes interesting only when it:
+
+- Has sufficient observations.
+- Survives reasonable matching restrictions.
+- Has acceptable covariate balance.
+- Is not dominated by a handful of extreme observations.
+- Survives multiple-testing correction.
+- Shows reasonable temporal stability.
+- Has a meaningful effect size.
+
+A lack of evidence is also a valid research result.
+
+# 9. Deliverables
+
+V21.3.1: Contextual feature construction.
+
+V21.3.2: Volatility-regime analysis.
+
+V21.3.3: Previous-direction analysis.
+
+V21.3.4: Candlestick-anatomy analysis.
+
+V21.3.5: Tick-volume analysis.
+
+V21.3.6: Trading-session analysis.
+
+V21.3.7: Higher-timeframe context.
+
+V21.3.8: Integrated contextual analysis and final audit.
+
+# 10. Final objective
+
+Determine whether region interactions contain useful conditional information beyond ordinary price behaviour.
+
+No trading model will be developed merely because an association appears statistically interesting.
