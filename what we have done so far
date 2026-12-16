@@ -1,0 +1,558 @@
+# ATLAS — Complete Progress Review and Roadmap
+
+I want to put everything in one place so we have a shared understanding of **what ATLAS is, what we have completed, what we have learned, what remains, and what we intend to do next.**
+
+I'll separate completed work from ongoing work and future plans. I also want to distinguish between something we have measured and something we have merely proposed.
+
+---
+
+# 1. What are we trying to build?
+
+ATLAS is a research-first, multi-timeframe market analysis and decision-support system focused initially on XAUUSD (Gold).
+
+The broader vision is to understand market behaviour across several timeframes:
+
+| Timeframe | Intended purpose |
+|---|---|
+| H1 | Broad market environment |
+| M30 | Intermediate market context |
+| M15 | Local market structure |
+| M5 | Opportunity identification |
+| M1 | Execution refinement |
+
+The eventual objective is to develop a system that can interpret market structure, identify meaningful price zones, understand how price interacts with those zones, evaluate subsequent market behaviour, and provide evidence-based trading context.
+
+**We are not yet building a live trading system.** We are establishing the research foundation first.
+
+---
+
+# 2. Data collection and preparation — Completed
+
+We have collected historical market data for:
+
+| Timeframe | Historical rows |
+|---|---:|
+| M5 | 135,618 |
+| M15 | 45,262 |
+| H1 | 11,333 |
+
+The data covers approximately January 2025 to December 2026.
+
+We have also investigated:
+
+- Timestamp consistency.
+- Duplicate candles.
+- Missing and invalid OHLC values.
+- Chronological ordering.
+- Market closure gaps.
+- Volume and spread fields.
+
+A few important data limitations were identified:
+
+- Real volume is zero, so tick volume is used as a broker activity proxy.
+- Spread represents the broker's recorded spread.
+- M30 and M1 data have not yet been collected.
+
+We also established a development and validation split under V19.
+
+One important limitation: the validation period has been reused in subsequent research. It should not be described as a completely untouched final holdout.
+
+---
+
+# 3. V19 and V20 — Market structure research
+
+We began investigating how price behaves around market structure and consolidated regions.
+
+The work included:
+
+- Identifying market regions.
+- Studying their characteristics.
+- Examining how price interacts with them.
+- Breaking down region behaviour into different components.
+
+V20.30 extended the region decomposition work.
+
+The important outcome was that we established an initial framework for studying market regions quantitatively rather than relying entirely on visual interpretation.
+
+These stages provided the foundation for the later zone and interaction research.
+
+---
+
+# 4. V21.1 — Candle features and market context
+
+We developed the candle-feature framework.
+
+It includes 83 features, covering areas such as:
+
+- Candle anatomy.
+- Price movement.
+- Volatility.
+- Momentum.
+- Market structure.
+- Swing highs and lows.
+- Trend and market conditions.
+
+We also implemented causal swing identification.
+
+A swing point requires three candles to its right before confirmation.
+
+This matters because the system must not use information that would not have been available at the time of the historical decision.
+
+**The objective was to establish a reliable candle-level representation of market behaviour.**
+
+---
+
+# 5. V21.2 — Region interaction research
+
+This was an important stage.
+
+We began investigating whether price interactions with market regions contain information about subsequent price behaviour.
+
+We established an event-based framework.
+
+The framework included:
+
+- Identifying price approaches toward regions.
+- Classifying the direction of approach.
+- Measuring distance relative to ATR.
+- Recording the region state before and after the candle.
+- Measuring subsequent price returns at different horizons.
+
+Our primary exploratory event was:
+
+**APPROACH_050 / FROM_BELOW**
+
+The primary proximity threshold was 0.35 ATR, with 0.25 ATR used as a sensitivity comparison.
+
+We examined outcomes at:
+
+- 15 minutes.
+- 30 minutes.
+- 60 minutes.
+
+An important observation emerged:
+
+Approaches from below were associated with weaker subsequent upward returns compared with the relevant controls.
+
+However, this was an association, not proof of predictive power or causation.
+
+---
+
+# 6. V21.3 — Contextual evidence research
+
+We then investigated whether region interactions behave differently under different market conditions.
+
+We examined contextual variables such as:
+
+- Volatility regimes.
+- Market conditions.
+- Other relevant market context.
+
+One volatility-regime interaction survived the original Holm multiple-testing correction:
+
+| Comparison | Result |
+|---|---|
+| Q1 vs Q4 | -0.6562 percentage points |
+| Confidence interval | -1.0995 to -0.1978 percentage points |
+| Holm-adjusted p-value | 0.031797 |
+
+This was an interesting result.
+
+However, we treated it as exploratory because of the broader selection process and reuse of the validation period.
+
+**We have not established that this finding is a robust trading edge.**
+
+---
+
+# 7. V21.4 — Predictive evaluation framework
+
+We moved from descriptive analysis toward evaluating whether region information adds predictive value.
+
+We established a model comparison framework:
+
+| Model | Information included |
+|---|---|
+| A | Price information |
+| B | Volatility information |
+| C | Candle anatomy |
+| D | Session, M15 and H1 context |
+| E | Model D plus region features |
+
+The important comparison is:
+
+**Model E versus Model D on the same eligible observations.**
+
+This is intended to test whether region information contributes anything beyond the existing market information.
+
+We also incorporated chronological walk-forward evaluation, purging and embargo considerations.
+
+The goal is to avoid misleading results caused by inappropriate data splitting or information leakage.
+
+---
+
+# 8. V21.4.1 — Zone-history reconstruction
+
+We then focused more deeply on support and resistance zones.
+
+The zone-history dataset contained:
+
+**4,547,381 zone observations.**
+
+The analysis established:
+
+| Metric | Result |
+|---|---:|
+| Maximum active zones | 18 |
+| Average active zones | 8.6433 |
+| Median active zones | 9 |
+| 90th percentile | 11 |
+| 95th percentile | 12 |
+| 99th percentile | 14 |
+
+This established the historical distribution of active zones.
+
+It also showed that the existing V2 region algorithm's maximum supported active-zone limit of 22 was sufficient for the observed historical data.
+
+---
+
+# 9. V21.4.2 — Full-history region reconstruction
+
+This was another significant milestone.
+
+We used the original `validate_consolidated_regions_v2.py` algorithm to reconstruct regions across the complete zone history.
+
+We deliberately preserved the original grouping algorithm.
+
+We tested three proximity thresholds:
+
+- 0.15 ATR
+- 0.25 ATR
+- 0.35 ATR
+
+The configuration also retained:
+
+- Maximum region width: 1.0 ATR.
+- Minimum zones per region: 2.
+- Maximum supported active zones: 22.
+
+The reconstruction generated:
+
+1. Region snapshots.
+2. Zone assignments.
+3. Candle-level summaries.
+4. Diagnostic results.
+5. Configuration manifests.
+
+An important design decision was preserved:
+
+**Region IDs are snapshot-local identifiers, not persistent region identities.**
+
+In other words, a region at one historical snapshot is not automatically assumed to be the same region at a later snapshot.
+
+That distinction becomes important when studying region persistence.
+
+---
+
+# 10. V21.4.3 — Snapshot timing and zone-transition audit
+
+After reconstructing the full history, we investigated how zone states change during the candle-processing pipeline.
+
+We wanted to understand exactly when the following operations occur:
+
+1. Expiration.
+2. Swing-event addition.
+3. Breakout detection.
+4. False-breakout monitoring.
+5. Retest monitoring.
+
+We introduced snapshot definitions:
+
+| Snapshot | Meaning |
+|---|---|
+| PRE_BREAKOUT | After expiration and swing-event addition, before breakout detection |
+| POST_BREAKOUT | Immediately after breakout detection |
+| POST_FALSE_BREAKOUT_MONITORING | After false-breakout monitoring |
+| POST_RETEST_MONITORING | After retest monitoring |
+
+We also recorded state-changing transitions instead of repeatedly recording every unchanged zone.
+
+The audit processed:
+
+- 135,618 candles.
+- 542,472 stage-summary records.
+- 125,182 zone transitions.
+
+This gave us a much clearer picture of how the production zone system evolves through its processing stages.
+
+---
+
+# 11. Timestamp investigation — Important clarification
+
+We encountered confusing timestamp audit results.
+
+We investigated whether the preparation pipeline was modifying timestamps.
+
+The latest audit compared the original loaded dataframe with the final prepared dataframe.
+
+The results were:
+
+| Check | Result |
+|---|---:|
+| Original loaded rows | 135,618 |
+| Final prepared rows | 135,618 |
+| Positional timestamp mismatches | 0 |
+| Original null timestamps | 0 |
+| Final null timestamps | 0 |
+| Original duplicate timestamps | 0 |
+| Final duplicate timestamps | 0 |
+
+Both timestamp columns also had the same UTC datetime dtype.
+
+**This demonstrates that the preparation pipeline preserves the timestamps loaded from the CSV.**
+
+However, there is one unresolved issue.
+
+The latest audit reported timestamp-grid irregularities, whereas an earlier independent raw-data audit reportedly found timestamps aligned to the five-minute grid.
+
+We have not properly reconciled that discrepancy.
+
+Therefore, I do not want to declare the timestamp-grid investigation completely closed.
+
+What we have established is that the loaded timestamps and final prepared timestamps match exactly.
+
+---
+
+# 12. Where are we right now?
+
+We are currently focused on **zone persistence and the integrity of the underlying zone-generation process.**
+
+We have:
+
+- Built the candle-feature framework.
+- Developed support and resistance zone logic.
+- Generated historical zone observations.
+- Studied zone interactions.
+- Reconstructed consolidated regions across history.
+- Audited the zone lifecycle.
+- Investigated snapshot timing.
+- Verified timestamp preservation through the preparation pipeline.
+
+We also identified a practical problem.
+
+The function:
+
+`calculate_support_resistance_zones()`
+
+in `candle_features.py` appears to take a considerable amount of time when processing the complete historical dataset.
+
+We have not yet established the precise cause through profiling.
+
+And importantly:
+
+**We have not modified this function.**
+
+We have agreed that preserving the existing research logic takes priority over making the code faster.
+
+---
+
+# 13. What we intend to do next
+
+I propose the following sequence.
+
+## Phase A — Understand the existing zone-generation process
+
+**Objective:** Establish exactly what the existing code does before considering any changes.
+
+Tasks:
+
+1. Review `calculate_support_resistance_zones()`.
+2. Understand its inputs and outputs.
+3. Understand how zones are created.
+4. Understand how touches are counted.
+5. Understand how zones expire.
+6. Understand breakout confirmation.
+7. Understand false-breakout monitoring.
+8. Understand retest monitoring.
+
+No changes to the production code.
+
+## Phase B — Profile performance
+
+**Objective:** Find out why the function is slow.
+
+We will measure:
+
+- Total execution time.
+- Time spent in individual operations.
+- Repeated calculations.
+- Expensive loops.
+- Memory usage, where useful.
+
+This is strictly observational.
+
+We will not modify the existing function during this phase.
+
+## Phase C — Decide whether optimization is necessary
+
+After profiling, we will make a decision.
+
+There are only two acceptable outcomes:
+
+- The existing implementation is sufficiently reliable and its runtime is acceptable. We leave it untouched.
+- There is a clearly demonstrated performance problem. We investigate whether it can be improved without changing the research logic.
+
+Optimization is optional, not a requirement.
+
+## Phase D — Verify zone-generation integrity
+
+This is more important than optimization.
+
+We need to establish confidence in:
+
+- Zone creation.
+- Zone boundaries.
+- Zone IDs.
+- Touch counts.
+- Zone expiration.
+- Breakout detection.
+- False breakouts.
+- Retest identification.
+- Event timestamps.
+- Historical state transitions.
+
+Any future implementation change must be compared against the original.
+
+We should demand exact equivalence wherever the output is expected to remain unchanged.
+
+## Phase E — Study zone persistence
+
+This is the central research direction we are approaching.
+
+We need to understand:
+
+- How long zones survive.
+- How frequently zones are touched.
+- How zone boundaries evolve.
+- Whether zones strengthen or weaken with repeated interactions.
+- How zones behave before and after breakouts.
+- How often breakouts become false breakouts.
+- How frequently retests occur.
+- Whether persistence differs by volatility regime.
+- Whether support and resistance behave differently.
+
+We must distinguish descriptive observations from genuinely predictive evidence.
+
+## Phase F — Develop persistent region identities
+
+Our V21.4.2 reconstruction uses snapshot-local region IDs.
+
+The next research challenge is understanding how regions evolve between snapshots.
+
+We eventually need to investigate:
+
+- Region continuation.
+- Region formation.
+- Region expansion.
+- Region contraction.
+- Region splitting.
+- Region merging.
+- Region disappearance.
+- Region reappearance.
+
+We should not assume that two regions are identical simply because their boundaries are similar.
+
+We need a defensible temporal tracking methodology.
+
+## Phase G — Evaluate predictive usefulness
+
+Once the underlying zone and region history is trustworthy, we can investigate whether persistence and region behaviour add useful information.
+
+We will compare them against existing baselines.
+
+We should test across:
+
+- Different volatility regimes.
+- Different market conditions.
+- Different timeframes.
+- Different proximity thresholds.
+- Different outcome horizons.
+
+We must also account for multiple testing, selection effects and validation reuse.
+
+## Phase H — Expand the multi-timeframe system
+
+Eventually, we need to collect and integrate:
+
+- M30 data.
+- M1 data.
+
+Then we can investigate how information flows between H1, M30, M15, M5 and M1.
+
+This comes after the current research foundation is sufficiently reliable.
+
+---
+
+# 14. What we have NOT established yet
+
+I want to be very clear about this.
+
+We have not yet demonstrated:
+
+1. That support and resistance zones reliably predict price direction.
+2. That longer-lasting zones are necessarily stronger.
+3. That repeated touches necessarily strengthen a zone.
+4. That consolidated regions are inherently more important than individual zones.
+5. That the V21.3 contextual finding will generalize to unseen data.
+6. That adding region features improves out-of-sample predictive performance.
+7. That ATLAS is ready for live trading.
+
+These are research questions, not established conclusions.
+
+---
+
+# 15. The overall roadmap
+
+Here is the simplest way to see our position:
+
+| Area | Status |
+|---|---|
+| Historical data collection | Completed for M5, M15 and H1 |
+| Data preparation and quality checks | Substantially completed |
+| Candle-feature framework | Completed |
+| Market structure research | Completed initial stages |
+| Region interaction research | Completed initial exploratory stages |
+| Contextual evidence analysis | Completed initial exploratory stages |
+| Predictive evaluation framework | Developed |
+| Historical zone generation | Completed |
+| Full-history region reconstruction | Completed |
+| Snapshot timing audit | Completed, with timestamp-grid discrepancy still unresolved |
+| Zone-builder performance profiling | Not started |
+| Zone persistence analysis | Current research direction |
+| Persistent region identity tracking | Planned |
+| Further predictive validation | Planned |
+| M30 and M1 integration | Planned |
+| Live trading readiness | Not established |
+
+---
+
+# 16. My recommendation: our immediate next milestone
+
+I do not recommend jumping into new region algorithms, predictive models or trading strategies yet.
+
+Our immediate priority should be:
+
+**Establish complete confidence in the existing zone-generation process.**
+
+That means:
+
+1. Understand the current implementation.
+2. Measure its performance without changing it.
+3. Resolve any remaining integrity questions.
+4. Establish reliable historical zone behaviour.
+5. Then proceed with persistence research.
+
+We should preserve the existing versions and their outputs as research baselines.
+
+One final distinction is important: **the work completed so far gives us a substantial research foundation, but it does not mean every research question has been answered.** We are progressing from market structure discovery toward understanding whether zone and region behaviour contains robust, measurable information.
+
+That is where ATLAS stands today.
